@@ -34,10 +34,20 @@ html:lang(ja) .beru .bigName{font-size:clamp(19px,2vw,27px)}
 @media(max-width:720px){.feature{height:auto;grid-template-columns:1fr;gap:10px}.project{height:clamp(238px,68vw,340px);border-radius:10px}.beru{height:clamp(195px,61vw,370px);background:#32251f}.beru img{left:auto;width:54%;object-position:50% 37%}.beru:after{background:linear-gradient(90deg,#32251f 0 46%,transparent 65%)}.beru .projectText{left:5%;right:49%;top:12%;bottom:auto}.beru .bigName{font-size:clamp(20px,5vw,27px)}.beru .description{font-size:13px}.beru .go{right:auto;left:5%;bottom:10%;width:29px;height:29px}.fila .bigName{font-size:38px}.fila .description{font-size:14px}.kicker{font-size:10px}.projectText{gap:4px}.fila:after{background:linear-gradient(0deg,#071328ee,#07132870 39%,transparent 72%)}.feature+.cats{padding-top:22px}}
 @media(max-width:420px){.beru .bigName{max-width:130px}.beru .description{font-size:12px}.beru .go{bottom:7%}.beru .projectText{top:9%}html:lang(ja) .beru .bigName{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.project img{transition:none}}
+
+#boardPage{padding:0 0 36px}#boardPage[hidden],#catalog[hidden]{display:none!important}
+#journey{display:flex;justify-content:center;max-width:1040px;margin:36px auto 50px;list-style:none;padding:0;text-align:center}
+#journey li{position:relative;flex:1}#journey li:not(:last-child):before{content:"";position:absolute;top:17px;left:54%;width:92%;border-top:2px dashed #d3dae1}
+#journey b{position:relative;display:grid;place-items:center;border-radius:50%;width:34px;height:34px;color:white;background:var(--tone);margin:auto;outline:1px solid var(--tone);outline-offset:2px}
+#journey strong{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:22px auto 12px;border:6px solid var(--tone);border-radius:50%;width:clamp(118px,12vw,144px);aspect-ratio:1;font-size:17px}
+#journey svg{width:41px;height:41px;stroke:var(--tone);fill:none;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+#journey small{font-size:14px;color:#546174;white-space:pre-line}
+#qaFrame{display:block;width:100%;height:400px;border:0}#qaExtra{text-align:right;font-size:13px;color:#57657b;margin:14px 0}#qaExtra a{text-decoration:underline}
+@media(max-width:760px){#journey{margin:22px auto 27px}#journey small{display:none}#journey strong{width:auto;border:0;aspect-ratio:auto;font-size:clamp(11px,3vw,15px);margin:12px 0 0;gap:6px}#journey b{width:22px;height:22px;font-size:12px}#journey li:not(:last-child):before{top:11px}#journey svg{width:29px;height:29px}}
 </style></head><body>
 <div class="top" id="top"><div class="wrap row"><a href="#contact" id="notice"></a><div><button id="ko" onclick="setLang(0)">한국어</button>　<button id="ja" onclick="setLang(1)">日本語</button></div></div></div>
 <nav class="wrap row"><a class="brand" href="#top"><img class="es-logo" src="img/eunsung-mark.jpg" alt=""><div><span id="brand"></span><small>EUNSUNG EMBROIDERY</small></div></a><div class="menu" id="menu"></div><a class="cta" href="#contact" id="quote"></a><button id="hamb" onclick="el('menu').classList.toggle('show')">☰</button></nav>
-<section class="feature wrap" aria-label="Portfolio">
+<div id="boardPage" class="wrap" hidden><ol id="journey"></ol><iframe id="qaFrame" title="제작 문의 / 製作相談"></iframe><div id="qaExtra"></div></div><div id="catalog"><section class="feature wrap" aria-label="Portfolio">
 <button class="project fila" onclick="project('fila')">
 <img src="img/products/fila-dynamite.webp" fetchpriority="high" alt="FILA × BTS Dynamite">
 <span class="projectText"><span class="kicker">BRAND COLLABORATION</span><span class="bigName" role="heading" aria-level="1">FILA × BTS</span><span class="description" id="filaText"></span></span>
@@ -50,7 +60,7 @@ html:lang(ja) .beru .bigName{font-size:clamp(19px,2vw,27px)}
 <section id="works" class="wrap"><div class="row"><h2 id="worksTitle"></h2><div class="search"><input id="query" type="search" oninput="resetList()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></div></div><div id="filters" class="filters"></div><div class="grid" id="gallery"></div><p id="empty"></p><button id="more" class="more" onclick="appendCards()"></button></section>
 <section id="process" class="grey"><div class="wrap"><h2 id="how"></h2><div class="steps" id="steps"></div></div></section>
 <section id="story" class="wrap"><img src="img/main/ceo.jpg" alt="이상철" loading="lazy"><div><p class="eyebrow">SEOUL　/　1974</p><h2 id="storyTitle"></h2><p id="storyText"></p><b id="ceo"></b></div></section>
-<section id="contact"><div class="wrap row"><div><h2 id="contactTitle"></h2><p class="yellow" id="jpnote"></p><p id="ask"></p><div class="links" id="links"></div></div><div class="info"><p id="hours"></p><a href="tel:+821052522553">+82 10-5252-2553</a>　<a href="tel:+821035902024">+82 10-3590-2024</a><br><a href="mailto:sc0611@hanmail.net">sc0611@hanmail.net</a><p id="address"></p><a href="https://www.google.com/maps/search/?api=1&query=서울+중구+장충단로13길+34" id="map"></a></div></div></section>
+</div><section id="contact"><div class="wrap row"><div><h2 id="contactTitle"></h2><p class="yellow" id="jpnote"></p><p id="ask"></p><div class="links" id="links"></div></div><div class="info"><p id="hours"></p><a href="tel:+821052522553">+82 10-5252-2553</a>　<a href="tel:+821035902024">+82 10-3590-2024</a><br><a href="mailto:sc0611@hanmail.net">sc0611@hanmail.net</a><p id="address"></p><a href="https://www.google.com/maps/search/?api=1&query=서울+중구+장충단로13길+34" id="map"></a></div></div></section>
 <footer class="wrap"><span id="biz"></span><br>© Eunsung Embroidery　 /　 <a href="https://www.instagram.com/eunsung.emb/">Instagram @eunsung.emb ↗</a></footer>
 <dialog id="detail"><div class="row"><h3 id="name"></h3><button id="close" onclick="el('detail').close()">×</button></div><p id="caption"></p><img id="photo" alt=""><div class="row"><button id="left" onclick="item(-1)">‹</button><a class="cta" id="request" href="#contact" onclick="el('detail').close()"></a><button id="right" onclick="item(1)">›</button></div></dialog>
 <script>
@@ -106,8 +116,8 @@ function setLang(l){
  lang=l;document.documentElement.lang=t('ko','ja');document.title=t('은성자수 | 와펜 · 네임택 · 맞춤 자수','ウンソン刺繍｜韓国の刺繍ワッペン・ネームタグ製作')
  try{history.replaceState(null,'',location.pathname+'?lang='+t('ko','ja')+location.hash)}catch{}
  el('ko').className=lang?'':'on';el('ja').className=lang?'on':''
- let copy={brand:['은성자수','ウンソン刺繍'],notice:['일본어 상담 가능','日本語でご相談いただけます'],quote:['제작 문의 ↗','製作相談 ↗'],worksTitle:['제작 사례','製作事例'],how:['주문 제작 과정','ご注文の流れ'],storyTitle:['1974년, 서울에서 시작한 은성자수','1974年、ソウルで創業'],storyText:['미싱자수로 시작한 은성자수는 1983년 컴퓨터 자수기를 도입했습니다. 원단의 두께와 도안에 따라 실과 바늘땀의 밀도를 조절하며, 작은 와펜부터 단체 주문까지 직접 제작합니다.','ミシン刺繍から始まり、1983年にコンピューター刺繍機を導入しました。生地の厚みや図案に合わせて糸や縫い密度を調整し、ワッペンの小ロット製作から団体向けのご注文まで承ります。'],ceo:['은성자수 대표 이상철','ウンソン刺繍　代表 イ・サンチョル'],contactTitle:['맞춤 제작 문의','お見積り・お問い合わせ'],jpnote:['','日本語担当者が直接ご相談を承ります。'],ask:['도안과 크기, 수량, 희망 납기를 알려주세요.','図案・サイズ・数量・希望納期をお知らせください。'],hours:['평일 09:00 – 19:00','平日 09:00 – 19:00（日本時間）'],address:['서울 중구 장충단로13길 34, 동화상가 2층 1동 28호','ソウル特別市 中区 奨忠壇路13ギル34 東和商街 2階 1棟28号'],map:['지도 보기 ↗','地図を見る ↗'],biz:['은성자수　대표 이상철　사업자등록번호 207-61-70239','ウンソン刺繍　代表 イ・サンチョル　事業者登録番号 207-61-70239']}
- for(const key of ['quote','request'])el(key).href='https://eunsung-inquiry.willeddock2.chatgpt.site/?lang='+t('ko','ja')
+ let copy={brand:['은성자수','ウンソン刺繍'],notice:['일본어 상담 가능','日本語でご相談いただけます'],quote:['제작 문의','製作相談'],worksTitle:['제작 사례','製作事例'],how:['주문 제작 과정','ご注文の流れ'],storyTitle:['1974년, 서울에서 시작한 은성자수','1974年、ソウルで創業'],storyText:['미싱자수로 시작한 은성자수는 1983년 컴퓨터 자수기를 도입했습니다. 원단의 두께와 도안에 따라 실과 바늘땀의 밀도를 조절하며, 작은 와펜부터 단체 주문까지 직접 제작합니다.','ミシン刺繍から始まり、1983年にコンピューター刺繍機を導入しました。生地の厚みや図案に合わせて糸や縫い密度を調整し、ワッペンの小ロット製作から団体向けのご注文まで承ります。'],ceo:['은성자수 대표 이상철','ウンソン刺繍　代表 イ・サンチョル'],contactTitle:['맞춤 제작 문의','お見積り・お問い合わせ'],jpnote:['','日本語担当者が直接ご相談を承ります。'],ask:['도안과 크기, 수량, 희망 납기를 알려주세요.','図案・サイズ・数量・希望納期をお知らせください。'],hours:['평일 09:00 – 19:00','平日 09:00 – 19:00（日本時間）'],address:['서울 중구 장충단로13길 34, 동화상가 2층 1동 28호','ソウル特別市 中区 奨忠壇路13ギル34 東和商街 2階 1棟28号'],map:['지도 보기 ↗','地図を見る ↗'],biz:['은성자수　대표 이상철　사업자등록번호 207-61-70239','ウンソン刺繍　代表 イ・サンチョル　事業者登録番号 207-61-70239']}
+ for(const key of ['quote','request'])el(key).href='#inquiry'
  for(let k in copy)el(k).textContent=copy[k][lang]
  for(let [k,a,b] of [['hamb','메뉴','メニュー'],['close','닫기','閉じる'],['left','이전 사진','前の写真'],['right','다음 사진','次の写真']])el(k).ariaLabel=t(a,b)
  el('query').placeholder=t('품목 · 번호 검색','品目・番号を検索');el('query').ariaLabel=el('query').placeholder
@@ -126,7 +136,30 @@ function setLang(l){
  el('petText').textContent=t('강아지 자수 키링','愛犬の刺繍タグ')
  el('petDesc').textContent=t('베루의 맞춤 이름표','ベルのネームタグ')
  resetList()
+ routeBoard()
 }
 el('detail').onkeydown=e=>{if(e.key==='ArrowLeft')item(-1);if(e.key==='ArrowRight')item(1)}
+
+function routeBoard(){
+ let active=location.hash==='#inquiry',frame=el('qaFrame')
+ el('catalog').hidden=active;el('boardPage').hidden=!active
+ if(!active)return
+ el('menu').classList.remove('show')
+ const base='https://eunsung-inquiry.willeddock2.chatgpt.site/',url=base+'?embed=1&lang='+t('ko','ja')
+ if(frame.src!==url)frame.src=url
+ const icons=['M6 3h9l4 4v14H5V3h1M14 3v5h5M8 12h8M8 16h5','M3 4h18v13h-9l-6 4v-4H3zM7 10h.1M12 10h.1M17 10h.1','M6 3h12v18H6zM9 8h6M9 14l2 2 4-5','M4 20h17V5H5v5h11v7H4zM8 10v5M5 17h6M14 5V2h4v3','M2 6h12v11H8M4 17H2V6M14 10h4l4 4v3h-2M14 17h2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0']
+ let labels=t(['제작 문의','견적 상담','시안 확인','자수 제작','검수·발송'],['製作相談','お見積り','図案確認','刺繍加工','検品・発送'])
+ let notes=t(['도안과 크기, 수량을<br>알려주세요.','가공 방식과 비용,<br>납기를 안내해요.','색상과 세부 사양을<br>함께 확인해요.','확정한 도안으로<br>자수를 놓아요.','마감과 수량을 확인하고<br>발송해요.'],['図案・サイズ・数量を<br>お知らせください。','加工方法・費用・納期を<br>ご案内します。','配色と仕様を<br>確認します。','確定した図案で<br>刺繍します。','仕上がりと数量を<br>確認して発送します。'])
+ el('journey').innerHTML=icons.map((p,i)=>'<li style="--tone:'+['#357f88','#465598','#438da8','#39957b','#839e36'][i]+'"><b>'+(i+1)+'</b><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+p+'"/></svg>'+labels[i]+'</strong><small>'+notes[i]+'</small></li>').join('')
+ el('qaExtra').innerHTML='<a target="_blank" rel="noopener" href="'+base+'?lang='+t('ko','ja')+'">'+t('게시판이 안 보이면 새 창에서 열기','表示されない場合は別画面で開く')+'</a>　<a target="_blank" rel="noopener" href="'+base+'signin-with-chatgpt?return_to=%2F">'+t('관리자 로그인','管理者ログイン')+'</a>'
+ requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))
+}
+window.addEventListener('message',e=>{
+ let frame=el('qaFrame')
+ if(e.origin!=='https://eunsung-inquiry.willeddock2.chatgpt.site'||e.source!==frame.contentWindow||!Number.isFinite(e.data?.boardHeight))return
+ frame.style.height=Math.min(4000,Math.max(295,e.data.boardHeight+8))+'px'
+ if(e.data.dialogOpen&&!el('boardPage').hidden)frame.scrollIntoView({block:'center'})
+})
+window.addEventListener('hashchange',()=>{routeBoard();if(location.hash!=='#inquiry')document.getElementById(location.hash.slice(1))?.scrollIntoView()})
 setLang(lang)
 </script></body></html>
