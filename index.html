@@ -98,7 +98,7 @@ function appendCards(){
 function item(d){
  let group=projectItems||matches;selected=(selected+d+group.length)%group.length;let o=group[selected]
  el('name').textContent=(o.title?o.title[lang]:category(o.c))+'　'+o.code;el('caption').textContent=caption(o)+'　'+(selected+1)+' / '+group.length;el('photo').src='img/products/'+o.f;el('photo').alt=el('name').textContent
- el('request').textContent=t('제작 문의','見積り相談')+'　'+o.code;el('request').href=lang?mail(o.code):kakao
+ el('request').textContent=t('제작 문의','見積り相談')+'　'+o.code;el('request').href=el('quote').href
 }
 const kakao='https://open.kakao.com/o/sSEeRE3e',ig='https://www.instagram.com/eunsung.emb/'
 function mail(code=''){return 'mailto:sc0611@hanmail.net?subject='+encodeURIComponent(t('자수 제작 문의 ','刺繍のお見積り依頼 ')+code)+'&body='+encodeURIComponent(t('제작 사례 번호 ','事例番号 ')+code+t('\n크기\n수량\n희망 납기\n납품 지역','\nサイズ\n数量\n希望納期\n納品先'))}
@@ -106,7 +106,8 @@ function setLang(l){
  lang=l;document.documentElement.lang=t('ko','ja');document.title=t('은성자수 | 와펜 · 네임택 · 맞춤 자수','ウンソン刺繍｜韓国の刺繍ワッペン・ネームタグ製作')
  try{history.replaceState(null,'',location.pathname+'?lang='+t('ko','ja')+location.hash)}catch{}
  el('ko').className=lang?'':'on';el('ja').className=lang?'on':''
- let copy={brand:['은성자수','ウンソン刺繍'],notice:['일본어 상담 가능','日本語でご相談いただけます'],quote:['견적 문의 ↗','お見積り ↗'],worksTitle:['제작 사례','製作事例'],how:['주문 제작 과정','ご注文の流れ'],storyTitle:['1974년, 서울에서 시작한 은성자수','1974年、ソウルで創業'],storyText:['미싱자수로 시작한 은성자수는 1983년 컴퓨터 자수기를 도입했습니다. 원단의 두께와 도안에 따라 실과 바늘땀의 밀도를 조절하며, 작은 와펜부터 단체 주문까지 직접 제작합니다.','ミシン刺繍から始まり、1983年にコンピューター刺繍機を導入しました。生地の厚みや図案に合わせて糸や縫い密度を調整し、ワッペンの小ロット製作から団体向けのご注文まで承ります。'],ceo:['은성자수 대표 이상철','ウンソン刺繍　代表 イ・サンチョル'],contactTitle:['맞춤 제작 문의','お見積り・お問い合わせ'],jpnote:['','日本語担当者が直接ご相談を承ります。'],ask:['도안과 크기, 수량, 희망 납기를 알려주세요.','図案・サイズ・数量・希望納期をお知らせください。'],hours:['평일 09:00 – 19:00','平日 09:00 – 19:00（日本時間）'],address:['서울 중구 장충단로13길 34, 동화상가 2층 1동 28호','ソウル特別市 中区 奨忠壇路13ギル34 東和商街 2階 1棟28号'],map:['지도 보기 ↗','地図を見る ↗'],biz:['은성자수　대표 이상철　사업자등록번호 207-61-70239','ウンソン刺繍　代表 イ・サンチョル　事業者登録番号 207-61-70239']}
+ let copy={brand:['은성자수','ウンソン刺繍'],notice:['일본어 상담 가능','日本語でご相談いただけます'],quote:['제작 문의 ↗','製作相談 ↗'],worksTitle:['제작 사례','製作事例'],how:['주문 제작 과정','ご注文の流れ'],storyTitle:['1974년, 서울에서 시작한 은성자수','1974年、ソウルで創業'],storyText:['미싱자수로 시작한 은성자수는 1983년 컴퓨터 자수기를 도입했습니다. 원단의 두께와 도안에 따라 실과 바늘땀의 밀도를 조절하며, 작은 와펜부터 단체 주문까지 직접 제작합니다.','ミシン刺繍から始まり、1983年にコンピューター刺繍機を導入しました。生地の厚みや図案に合わせて糸や縫い密度を調整し、ワッペンの小ロット製作から団体向けのご注文まで承ります。'],ceo:['은성자수 대표 이상철','ウンソン刺繍　代表 イ・サンチョル'],contactTitle:['맞춤 제작 문의','お見積り・お問い合わせ'],jpnote:['','日本語担当者が直接ご相談を承ります。'],ask:['도안과 크기, 수량, 희망 납기를 알려주세요.','図案・サイズ・数量・希望納期をお知らせください。'],hours:['평일 09:00 – 19:00','平日 09:00 – 19:00（日本時間）'],address:['서울 중구 장충단로13길 34, 동화상가 2층 1동 28호','ソウル特別市 中区 奨忠壇路13ギル34 東和商街 2階 1棟28号'],map:['지도 보기 ↗','地図を見る ↗'],biz:['은성자수　대표 이상철　사업자등록번호 207-61-70239','ウンソン刺繍　代表 イ・サンチョル　事業者登録番号 207-61-70239']}
+ for(const key of ['quote','request'])el(key).href='https://eunsung-inquiry.willeddock2.chatgpt.site/?lang='+t('ko','ja')
  for(let k in copy)el(k).textContent=copy[k][lang]
  for(let [k,a,b] of [['hamb','메뉴','メニュー'],['close','닫기','閉じる'],['left','이전 사진','前の写真'],['right','다음 사진','次の写真']])el(k).ariaLabel=t(a,b)
  el('query').placeholder=t('품목 · 번호 검색','品目・番号を検索');el('query').ariaLabel=el('query').placeholder
@@ -114,6 +115,7 @@ function setLang(l){
  el('menu').classList.remove('show')
  for(let [id,k,j] of [['works','제작 사례','製作事例'],['process','주문 방법','ご注文の流れ'],['story','회사 소개','工場紹介'],['contact','오시는 길','アクセス']]){
  let a=document.createElement('a');a.href='#'+id;a.textContent=t(k,j);a.onclick=()=>el('menu').classList.remove('show');el('menu').append(a)}
+ {el('boardLink')?.remove();let a=document.createElement('a');a.href=el('quote').href;a.textContent=t('제작 문의 게시판','製作相談掲示板');a.style.cssText='display:inline-block;color:#ffdf62;text-decoration:underline;margin:12px 0';el('ask').after(a);a.id='boardLink'}
  for(let [link,label] of (lang?[[mail(),'メールで相談 ↗'],[ig,'Instagram ↗'],[kakao,'カカオトーク ↗']]:[[kakao,'카카오톡 문의 ↗'],[mail(),'이메일 ↗'],[ig,'인스타그램 ↗']])){
  let a=document.createElement('a');a.href=link;a.className='light';a.textContent=label;el('links').append(a)}
  for(let key of keys){makeButton('filters',category(key),()=>choose(key,false));if(key==='all')continue
