@@ -44,6 +44,18 @@ html:lang(ja) .beru .bigName{font-size:clamp(19px,2vw,27px)}
 #journey small{font-size:14px;color:#546174;white-space:pre-line}
 #qaFrame{display:block;width:100%;height:400px;border:0}#qaExtra{text-align:right;font-size:13px;color:#57657b;margin:14px 0}#qaExtra a{text-decoration:underline}
 @media(max-width:760px){#journey{margin:22px auto 27px}#journey small{display:none}#journey strong{width:auto;border:0;aspect-ratio:auto;font-size:clamp(11px,3vw,15px);margin:12px 0 0;gap:6px}#journey b{width:22px;height:22px;font-size:12px}#journey li:not(:last-child):before{top:11px}#journey svg{width:29px;height:29px}}
+
+.cats{align-items:start}.cats button{min-width:0;overflow-wrap:anywhere;text-wrap:balance}.cats img{max-width:100%}
+#bullion{margin:0 0 30px;background:#faf7ef;border-top:2px solid #b08b45;border-radius:3px;padding:clamp(20px,3vw,40px);line-height:1.8}
+#bullion:not([hidden]){display:grid;grid-template-columns:1.35fr 1fr;gap:4%;align-items:center}
+#bullion h3{font-size:clamp(20px,2vw,28px);line-height:1.4;margin:8px 0 12px;letter-spacing:-.035em}
+#bullion p{margin:0;color:#38455a;font-size:15px}
+#bullion small{color:#805d21;font:bold 11px Arial;letter-spacing:.16em}
+#bullion aside{border-left:1px solid #d5c5a7;padding-left:9%}
+#bullion aside p{margin-top:8px;font-size:14px}
+#bullion strong{color:#754f14}
+@media(max-width:800px){#bullion:not([hidden]){display:block}#bullion aside{border:0;border-top:1px solid #d5c5a7;margin-top:17px;padding:15px 0 0}#bullion p{font-size:14px}}
+@media(max-width:410px){.cats button:nth-child(7){font-size:12px;letter-spacing:-.045em}}
 </style></head><body>
 <div class="top" id="top"><div class="wrap row"><a href="#contact" id="notice"></a><div><button id="ko" onclick="setLang(0)">한국어</button>　<button id="ja" onclick="setLang(1)">日本語</button></div></div></div>
 <nav class="wrap row"><a class="brand" href="#top"><img class="es-logo" src="img/eunsung-mark.jpg" alt=""><div><span id="brand"></span><small>EUNSUNG EMBROIDERY</small></div></a><div class="menu" id="menu"></div><a class="cta" href="#contact" id="quote"></a><button id="hamb" onclick="el('menu').classList.toggle('show')">☰</button></nav>
@@ -57,7 +69,15 @@ html:lang(ja) .beru .bigName{font-size:clamp(19px,2vw,27px)}
 <span class="projectText"><span class="kicker">PET COLLECTION</span><span class="bigName" id="petText"></span><span class="description" id="petDesc"></span></span>
 <span class="go" aria-hidden="true">↗</span></button></section>
 <div class="cats wrap" id="cats"></div>
-<section id="works" class="wrap"><div class="row"><h2 id="worksTitle"></h2><div class="search"><input id="query" type="search" oninput="resetList()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></div></div><div id="filters" class="filters"></div><div class="grid" id="gallery"></div><p id="empty"></p><button id="more" class="more" onclick="appendCards()"></button></section>
+<section id="works" class="wrap"><div class="row"><h2 id="worksTitle"></h2><div class="search"><input id="query" type="search" oninput="resetList()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></div></div><div id="filters" class="filters"></div><article id="bullion" hidden>
+<div><small>HANDMADE IN PAKISTAN</small>
+<h3>한 땀 한 땀, 손으로 수놓은 불리온 와펜</h3>
+<p>은성자수는 파키스탄 현지 공방과 직접 협업합니다. 저희가 도안을 보내면 현지 장인이 문양의 곡선과 글자 하나하나를 손으로 수놓습니다. 도톰한 입체감과 섬세한 마감이 돋보이는 불리온 와펜은 여러 학교의 교복에 교표로 납품해 왔습니다.</p></div>
+<aside><b>주문 전 참고사항</b><p>현지에서 제작해 한국으로 배송하기까지 <strong>약 1~2개월</strong>이 걸립니다.</p><p>손으로 직접 수놓기 때문에 <strong>도안과 완전히 동일하게 제작할 수 없습니다.</strong> 같은 도안도 제품마다 선의 굵기와 모양이 조금씩 다릅니다.</p><p>작업에 많은 시간과 손길이 들어 일반 기계 자수보다 가격이 높습니다.</p></aside>
+<div lang="ja"><small>HANDMADE IN PAKISTAN</small>
+<h3>一針ずつ手で仕立てるブリオンワッペン</h3>
+<p>ウンソン刺繍はパキスタンの工房と直接取引しています。お預かりした図案を現地の職人に送り、模様の曲線から文字の細部まで、一針ずつ手で刺し上げます。ふっくらとした立体感と繊細な仕上がりが特長で、多くの学校に制服用の校章として納めてきました。</p></div>
+<aside lang="ja"><b>ご注文前にご確認ください</b><p>現地での製作から韓国への到着まで<strong>約1〜2か月</strong>かかります。</p><p>手刺しのため、<strong>図案とまったく同じ仕上がりにはできません。</strong>同じ図案でも、線の太さや形に一つずつ違いが生まれます。</p><p>製作に時間と手間がかかるため、通常の機械刺繍より価格が高くなります。</p></aside></article><div class="grid" id="gallery"></div><p id="empty"></p><button id="more" class="more" onclick="appendCards()"></button></section>
 <section id="process" class="grey"><div class="wrap"><h2 id="how"></h2><div class="steps" id="steps"></div></div></section>
 <section id="story" class="wrap"><img src="img/main/ceo.jpg" alt="이상철" loading="lazy"><div><p class="eyebrow">SEOUL　/　1974</p><h2 id="storyTitle"></h2><p id="storyText"></p><b id="ceo"></b></div></section>
 </div><section id="contact"><div class="wrap row"><div><h2 id="contactTitle"></h2><p class="yellow" id="jpnote"></p><p id="ask"></p><div class="links" id="links"></div></div><div class="info"><p id="hours"></p><a href="tel:+821052522553">+82 10-5252-2553</a>　<a href="tel:+821035902024">+82 10-3590-2024</a><br><a href="mailto:sc0611@hanmail.net">sc0611@hanmail.net</a><p id="address"></p><a href="https://www.google.com/maps/search/?api=1&query=서울+중구+장충단로13길+34" id="map"></a></div></div></section>
@@ -68,7 +88,7 @@ const list=[{"c": "nametag", "t": "네임택", "f": "nametag_8.jpg", "code": "NA
 const el=id=>document.getElementById(id),params=new URLSearchParams(location.search)
 let lang=params.get('lang')==='ja'?1:0,cat='all',index=0,shown=0,selected=0,matches=[]
 const t=(k,j)=>lang?j:k
-const cats={all:['전체','すべて'],mark:['자수 와펜','ワッペン'],nametag:['네임택','ネームタグ'],chenille:['보풀자수','サガラ刺繍'],char:['캐릭터자수','キャラクター'],bag:['가방자수','バッグ刺繍'],kinder:['유치원 마크','園章'],metal:['금사자수','金糸刺繍'],acc:['포인트자수','ワンポイント']}
+const cats={all:['전체','すべて'],mark:['자수 와펜','ワッペン'],nametag:['네임택','ネームタグ'],chenille:['보풀자수','サガラ刺繍'],char:['캐릭터자수','キャラクター'],bag:['가방자수','バッグ刺繍'],kinder:['유치원 마크','園章'],metal:['핸드메이드 불리온 와펜','手刺しのブリオンワッペン'],acc:['포인트자수','ワンポイント']}
 const keys=Object.keys(cats),category=k=>cats[k][lang]
 const special=[
 ['fila-dynamite','nametag','FILA × BTS','Dynamite 자수 스트랩 키링','Dynamite 刺繍ストラップ'],
@@ -90,6 +110,9 @@ function choose(key,scroll){cat=key;el('query').value='';resetList();if(scroll)e
 function caption(o){if(o.note)return o.note[lang];let dims=o.t.match(/\d+(?:\.\d+)?\s*[×xX*]\s*\d+(?:\.\d+)?/g)
 return lang?(dims?dims.join(' / '):''):o.t===category(o.c)?'':o.t}
 function resetList(){
+ el('bullion').hidden=cat!=='metal'
+ for(const part of el('bullion').children)part.hidden=(part.lang==='ja')!==Boolean(lang)
+
  let q=el('query').value.trim().toLowerCase()
  matches=list.filter(o=>(cat==='all'||cat===o.c)&&[...cats[o.c],o.t,o.f,o.code].join(' ').toLowerCase().includes(q))
  Array.from(el('filters').children).forEach((b,i)=>b.classList.toggle('on',keys[i]===cat))
