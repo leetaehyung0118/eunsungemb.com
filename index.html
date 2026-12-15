@@ -56,10 +56,14 @@ html:lang(ja) .beru .bigName{font-size:clamp(19px,2vw,27px)}
 #bullion strong{color:#754f14}
 @media(max-width:800px){#bullion:not([hidden]){display:block}#bullion aside{border:0;border-top:1px solid #d5c5a7;margin-top:17px;padding:15px 0 0}#bullion p{font-size:14px}}
 @media(max-width:410px){.cats button:nth-child(7){font-size:12px;letter-spacing:-.045em}}
+#stepNote{display:none}
+#journey li:nth-child(3) strong{font-size:clamp(13px,1.3vw,16px)}
+@media(max-width:1100px){#journey small{font-size:12px}}
+@media(max-width:760px){#journey li:nth-child(3) strong{font-size:clamp(11px,3vw,15px);letter-spacing:-.05em}#journey li:nth-child(3){flex:1.4}#stepNote{display:block;margin:-8px auto 18px;padding:12px;text-align:center;font-size:14px;color:#24566c;background:#eff7fa;border-radius:8px}}
 </style></head><body>
 <div class="top" id="top"><div class="wrap row"><a href="#contact" id="notice"></a><div><button id="ko" onclick="setLang(0)">한국어</button>　<button id="ja" onclick="setLang(1)">日本語</button></div></div></div>
 <nav class="wrap row"><a class="brand" href="#top"><img class="es-logo" src="img/eunsung-mark.jpg" alt=""><div><span id="brand"></span><small>EUNSUNG EMBROIDERY</small></div></a><div class="menu" id="menu"></div><a class="cta" href="#contact" id="quote"></a><button id="hamb" onclick="el('menu').classList.toggle('show')">☰</button></nav>
-<div id="boardPage" class="wrap" hidden><ol id="journey"></ol><iframe id="qaFrame" title="제작 문의 / 製作相談"></iframe><div id="qaExtra"></div></div><div id="catalog"><section class="feature wrap" aria-label="Portfolio">
+<div id="boardPage" class="wrap" hidden><ol id="journey"></ol><p id="stepNote"></p><iframe id="qaFrame" title="제작 문의 / 製作相談"></iframe><div id="qaExtra"></div></div><div id="catalog"><section class="feature wrap" aria-label="Portfolio">
 <button class="project fila" onclick="project('fila')">
 <img src="img/products/fila-dynamite.webp" fetchpriority="high" alt="FILA × BTS Dynamite">
 <span class="projectText"><span class="kicker">BRAND COLLABORATION</span><span class="bigName" role="heading" aria-level="1">FILA × BTS</span><span class="description" id="filaText"></span></span>
@@ -171,8 +175,9 @@ function routeBoard(){
  const base='https://eunsung-inquiry.willeddock2.chatgpt.site/',url=base+'?embed=1&lang='+t('ko','ja')
  if(frame.src!==url)frame.src=url
  const icons=['M6 3h9l4 4v14H5V3h1M14 3v5h5M8 12h8M8 16h5','M3 4h18v13h-9l-6 4v-4H3zM7 10h.1M12 10h.1M17 10h.1','M6 3h12v18H6zM9 8h6M9 14l2 2 4-5','M4 20h17V5H5v5h11v7H4zM8 10v5M5 17h6M14 5V2h4v3','M2 6h12v11H8M4 17H2V6M14 10h4l4 4v3h-2M14 17h2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0']
- let labels=t(['제작 문의','견적 상담','시안 확인','자수 제작','검수·발송'],['製作相談','お見積り','図案確認','刺繍加工','検品・発送'])
- let notes=t(['도안과 크기, 수량을<br>알려주세요.','가공 방식과 비용,<br>납기를 안내해요.','색상과 세부 사양을<br>함께 확인해요.','확정한 도안으로<br>자수를 놓아요.','마감과 수량을 확인하고<br>발송해요.'],['図案・サイズ・数量を<br>お知らせください。','加工方法・費用・納期を<br>ご案内します。','配色と仕様を<br>確認します。','確定した図案で<br>刺繍します。','仕上がりと数量を<br>確認して発送します。'])
+ let labels=t(['제작 문의','견적 상담','시안·입금 확인','자수 제작','검수·발송'],['製作相談','お見積り','図案・入金確認','刺繍加工','検品・発送'])
+ let notes=t(['도안과 크기, 수량을<br>알려주세요.','가공 방식과 비용,<br>납기를 안내해요.','시안과 예상 제작 기간을 정한 뒤<br>입금을 확인해요.','확정한 도안으로<br>자수를 놓아요.','마감과 수량을 확인하고<br>발송해요.'],['図案・サイズ・数量を<br>お知らせください。','加工方法・費用・納期を<br>ご案内します。','図案と製作期間を決めてから<br>ご入金を確認します。','確定した図案で<br>刺繍します。','仕上がりと数量を<br>確認して発送します。'])
+ el('stepNote').textContent=notes[2].replace('<br>',' ')
  el('journey').innerHTML=icons.map((p,i)=>'<li style="--tone:'+['#357f88','#465598','#438da8','#39957b','#839e36'][i]+'"><b>'+(i+1)+'</b><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+p+'"/></svg>'+labels[i]+'</strong><small>'+notes[i]+'</small></li>').join('')
  el('qaExtra').innerHTML='<a target="_blank" rel="noopener" href="'+base+'?lang='+t('ko','ja')+'">'+t('게시판이 안 보이면 새 창에서 열기','表示されない場合は別画面で開く')+'</a>　<a target="_blank" rel="noopener" href="'+base+'signin-with-chatgpt?return_to=%2F">'+t('관리자 로그인','管理者ログイン')+'</a>'
  requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))
