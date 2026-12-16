@@ -82,7 +82,22 @@ nav .cta:after{content:'↗';font:18px Arial}nav .cta:hover{background:var(--red
 #story img{width:110px}.card small{font-size:12px}.card img{aspect-ratio:1}
 }
 @media(max-width:390px){nav .cta:after{display:none}.brand{font-size:20px}.brand small{font-size:8px}.brand .es-logo{width:41px;height:41px}}
-#notice{white-space:normal;line-height:1.45}.top .row>div{white-space:nowrap}@media(max-width:960px){.since{display:none}}@media(max-width:780px){#notice{font-size:12px}.top+.row{position:relative}.menu.show{top:100%}}</style></head><body>
+#notice{white-space:normal;line-height:1.45}.top .row>div{white-space:nowrap}@media(max-width:960px){.since{display:none}}@media(max-width:780px){#notice{font-size:12px}.top+.row{position:relative}.menu.show{top:100%}}
+@media(min-width:1100px){
+ .wrap{width:95%}
+ #works,#process .wrap,#contact .wrap,footer.wrap{width:min(1410px,95%)}
+ #cats{width:min(1620px,95%)}
+ #works .card{text-align:center;align-self:start}
+ #works .card img{aspect-ratio:1.4}
+ #works .grid{gap:22px 20px}
+ .feature{--height:clamp(430px,32.8vw,860px);grid-template-columns:2.12fr 1fr;gap:clamp(16px,1.15vw,32px)}
+ .shot{height:var(--height)}
+ .go{top:var(--height)}
+ .beru img{object-position:50% 31%}
+ .fila img{object-position:50% 64%}
+ nav.row{height:86px}
+}
+</style></head><body>
 <div class="top" id="top"><div class="wrap row"><a href="https://www.instagram.com/eunsung.emb/" target="_blank" rel="noopener noreferrer" id="notice"></a><span class="since">SEOUL &nbsp; 1974</span><div><button id="ko" onclick="setLang(0)">한국어</button>　<button id="ja" onclick="setLang(1)">日本語</button></div></div></div>
 <nav class="wrap row"><a class="brand" href="#top"><img class="es-logo" src="img/eunsung-mark.jpg" alt=""><div><span id="brand"></span><small>EUNSUNG EMBROIDERY</small></div></a><div class="menu" id="menu"></div><a class="cta" href="#contact" id="quote"></a><button id="hamb" onclick="el('menu').classList.toggle('show')">☰</button></nav>
 <div id="boardPage" class="wrap" hidden><ol id="journey"></ol><p id="stepNote"></p><iframe id="qaFrame" title="제작 문의 / 製作相談"></iframe><div id="qaExtra"></div></div><div id="catalog"><section class="feature wrap" aria-label="Portfolio">
