@@ -367,10 +367,26 @@ html:lang(ja) .headline:after{content:'制作事例を見る　↗'}
 .soda .headline{font-size:min(7vw,38px)}
 }
 @media(prefers-reduced-motion:reduce){.scene{transition:none}}
+</style><style>
+#quickContact{display:none}
+@media(max-width:780px){
+ html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ #quickContact{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;bottom:0;left:0;right:0;z-index:8;padding:10px 4% calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid #13284219;box-shadow:0 -5px 20px #13284209;visibility:hidden;transform:translateY(100%);transition:transform .2s ease, visibility .2s}
+ #quickContact.ready{visibility:visible;transform:none}
+ #quickContact a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:9px;background:var(--ink);color:white;min-height:48px;font-size:14px;font-weight:650;letter-spacing:-.02em}
+ #quickContact a:first-child{background:#ffe46e;color:var(--ink)}
+ #quickContact svg{width:18px;height:18px;flex:none}
+ #quickContact a:active{opacity:.8}
+ body:has(dialog[open],#menu.show,#catalog[hidden],input:focus,textarea:focus) #quickContact{display:none}
+ @media(prefers-reduced-motion:reduce){#quickContact{transition:none}}
+}
 </style></head><body>
 <div class="top" id="top"><div class="wrap row"><a href="https://www.instagram.com/eunsung.emb/" target="_blank" rel="noopener noreferrer" id="notice"></a><span class="since">SEOUL &nbsp; 1974</span><div><button id="ko" onclick="setLang(0)">한국어</button>　<button id="ja" onclick="setLang(1)">日本語</button></div></div></div>
 <nav class="wrap row"><a class="brand" href="#top"><img class="es-logo" src="img/eunsung-mark.jpg" alt=""><div><span id="brand"></span><small>EUNSUNG EMBROIDERY</small></div></a><div class="menu" id="menu"></div><a class="cta" href="#contact" id="quote"></a><button id="hamb" onclick="el('menu').classList.toggle('show')">☰</button></nav>
-<div id="boardPage" class="wrap" hidden><ol id="journey"></ol><p id="stepNote"></p><iframe id="qaFrame" title="제작 문의 / 製作相談"></iframe><div id="qaExtra"></div></div><div id="catalog"><section class="wrap" id="reel" aria-label="Portfolio">
+<aside id="quickContact">
+<a id="fastChat" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.25 3 2 6.64 2 11c0 2.85 1.84 5.27 4.82 6.72L6 21.1c-.08.43.24.63.57.42l4.46-2.65L12 19c5.76 0 10-3.58 10-8S17.76 3 12 3Z"/></svg><span></span></a>
+<a href="#inquiry"><span></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</aside><div id="boardPage"  class="wrap" hidden><ol id="journey"></ol><p id="stepNote"></p><iframe id="qaFrame" title="제작 문의 / 製作相談"></iframe><div id="qaExtra"></div></div><div id="catalog"><section class="wrap" id="reel" aria-label="Portfolio">
 <button class="scene on" onclick="project('fila')"><img draggable="false" src="img/products/fila-dynamite.webp" alt="" fetchpriority="high"><span class="headline">FILA × BTS</span></button>
 <button class="scene soda" inert onclick="project('fila-chilsung')"><img draggable="false" src="img/products/fila-chilsung.webp" alt=""><span class="headline" id="sodaTitle">칠성사이다 × FILA</span></button>
 <button class="scene pup" inert onclick="project('beru')"><img draggable="false" class="tagbg" src="img/products/beru-tag.webp" alt=""><img draggable="false" class="puppy" src="img/products/beru.webp" alt=""><span class="headline" id="petText"></span></button>
@@ -688,6 +704,9 @@ function setLang(l){
  }
  for(let key of keys){makeButton('filters',category(key),()=>choose(key,false));if(key==='all')continue
  let b=makeButton('cats',category(key),()=>choose(key,true)),im=new Image();im.src='img/main/cat_'+key+'.png';im.alt='';b.prepend(im)}
+ el('fastChat').href=lang?ig:kakao
+ el('fastChat').querySelector('span').textContent=t('카카오톡 상담','Instagram DM')
+ el('quickContact').querySelector('a:last-child span').textContent=t('제작 문의','見積り相談')
  threadLabels();factoryLang();let steps=orderGuide();renderFAQ()
  steps.forEach(([name,desc],i)=>{let div=document.createElement('div');div.innerHTML='<span class="eyebrow">0'+(i+1)+'</span><h3>'+name+'</h3><p>'+desc+'</p>';el('steps').append(div)})
 
@@ -719,5 +738,13 @@ window.addEventListener('message',e=>{
  if(e.data.dialogOpen&&!el('boardPage').hidden)frame.scrollIntoView({block:'center'})
 })
 window.addEventListener('hashchange',()=>{routeBoard();if(location.hash!=='#inquiry')document.getElementById(location.hash.slice(1))?.scrollIntoView()})
+const barMobile=matchMedia('(max-width:780px)')
+function positionBar(){
+ const show=barMobile.matches&&!el('catalog').hidden&&el('reel').getBoundingClientRect().bottom<=0&&el('contact').getBoundingClientRect().top>innerHeight
+ el('quickContact').classList.toggle('ready',show)
+}
+for(const event of ['scroll','resize','pageshow','hashchange'])window.addEventListener(event,positionBar,{passive:true})
+new ResizeObserver(positionBar).observe(el('catalog'))
 setLang(lang)
+positionBar()
 </script></body></html>
