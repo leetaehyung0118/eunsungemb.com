@@ -669,7 +669,7 @@ function setLang(l){
  el('query').placeholder=t('품목 검색','品目を検索');el('query').ariaLabel=el('query').placeholder
  for(let id of ['menu','links','cats','filters','steps'])el(id).replaceChildren()
  el('menu').classList.remove('show')
- for(let [id,k,j] of [['works','제작 사례','製作事例'],['factory','생산 현장','製作現場'],['process','주문 방법','ご注文の流れ'],['story','회사 소개','会社紹介'],['contact','오시는 길','アクセス']]){
+ for(let [id,k,j] of [['works','제작 사례','製作事例'],['factory','생산 현장','製作現場'],['faq','자주 묻는 질문 FAQ','よくあるご質問 FAQ'],['process','주문 방법','ご注文の流れ'],['story','회사 소개','会社紹介'],['contact','오시는 길','アクセス']]){
  let a=document.createElement('a');a.href='#'+id;a.textContent=t(k,j);a.onclick=()=>el('menu').classList.remove('show');el('menu').append(a)}
  el('boardLabel').textContent=t('제작 문의 게시판','製作相談掲示板')
  el('hoursLabel').textContent=t('영업시간','営業時間')
