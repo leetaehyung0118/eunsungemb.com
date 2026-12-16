@@ -192,8 +192,8 @@ button, input { letter-spacing: inherit }
 .contact-details dd { margin: 0; min-width: 0; overflow-wrap: anywhere }
 .phones { display: flex; flex-wrap: wrap; gap: 6px 22px }
 .phones a { white-space: nowrap }
-#map { display: block; width: fit-content; font-size: 14px; font-weight: 600; margin-top: 7px; color: #d3dfed }
-.contact-details a:hover, #map:hover { color: #ffe46e }
+#map, #factoryMap { display: block; width: fit-content; font-size: 14px; font-weight: 600; margin-top: 7px; color: #d3dfed }
+.contact-details a:hover, #map:hover, #factoryMap:hover { color: #ffe46e }
 /* Business information */
 footer.wrap {
   padding: 26px 0 30px;
@@ -475,6 +475,13 @@ html:lang(ja) .headline:after{content:'制作事例を見る　↗'}
           <a href="https://www.google.com/maps/search/?api=1&amp;query=서울+중구+장충단로13길+34" id="map"></a>
         </dd>
       </div>
+      <div>
+        <dt id="factoryLabel"></dt>
+        <dd>
+          <span id="factoryAddress"></span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=서울시+광진구+동일로68길+52" id="factoryMap"></a>
+        </dd>
+      </div>
     </dl>
   </div>
 </section>
@@ -721,7 +728,11 @@ function setLang(l){
  el('hoursLabel').textContent=t('영업시간','営業時間')
  el('phoneLabel').textContent=t('전화','電話')
  el('mailLabel').textContent=t('이메일','メール')
- el('addressLabel').textContent=t('주소','所在地')
+ el('addressLabel').textContent=t('매장','店舗')
+ el('factoryLabel').textContent=t('공장','工場')
+ el('factoryAddress').textContent=t('서울시 광진구 동일로68길 52 1층','ソウル特別市 広津区 東一路68ギル52 1階')
+ el('factoryMap').textContent=copy.map[lang]
+ for(const [link,label] of [['map','addressLabel'],['factoryMap','factoryLabel']])el(link).setAttribute('aria-labelledby',label+' '+link)
  el('biz').replaceChildren(...copy.biz[lang].split('　').map(x=>{const part=document.createElement('span');part.textContent=x;return part}))
  for(const [url,label,cls] of [[kakao,t('카카오톡 문의','カカオトーク'),'kakao'],[mail(),t('이메일','メール'),'email'],[ig,t('인스타그램','Instagram'),'instagram']]){
    const a=document.createElement('a'),arrow=document.createElement('span')
