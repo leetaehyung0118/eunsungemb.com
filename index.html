@@ -380,6 +380,18 @@ html:lang(ja) .headline:after{content:'制作事例を見る　↗'}
  body:has(dialog[open],#menu.show,#catalog[hidden],input:focus,textarea:focus) #quickContact{display:none}
  @media(prefers-reduced-motion:reduce){#quickContact{transition:none}}
 }
+</style><style>
+#feltBook{border-top:1px solid var(--line);margin-top:42px;scroll-margin-top:145px}
+#feltGrid{display:grid;grid-template-columns:repeat(10,1fr);gap:18px 6px;margin:28px auto;max-width:1020px}
+#feltGrid button{display:grid;justify-items:center;gap:6px;padding:3px;color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums;cursor:zoom-in}
+.feltSw{display:block;width:min(100%,80px);aspect-ratio:1;background:url(img/solitone/801-944.png) var(--x) var(--y)/1200% 1200% no-repeat;border-radius:50%;clip-path:circle(43%);margin:auto}
+#feltGrid button:hover,#feltGrid button:focus-visible{color:#94432d;text-decoration:underline;text-underline-offset:4px}
+#tcView .feltSw{width:min(46vw,218px);cursor:zoom-in;margin:20px auto}
+#tcView.zoom .feltSw{width:min(76vw,410px);cursor:zoom-out}
+#tcPhoto:has(.feltSw){max-width:520px}
+#feltJump{display:block;margin:0 auto 18px;padding:10px 14px;color:#814333;border-bottom:1px solid var(--line);font-size:13px}
+#tcPhoto .row button{white-space:nowrap}
+@media(max-width:800px){#feltGrid{grid-template-columns:repeat(5,1fr);gap:12px 1px}#feltGrid button{font-size:12px;padding:1px}#feltBook{scroll-margin-top:98px}#tcOpen strong{font-size:clamp(12px,3.65vw,16px)}#tcStrip i{width:5px}#tcAction{white-space:nowrap}#tcOpen{gap:6px}#tcPane #feltHint{max-width:320px}}
 </style></head><body>
 <div class="top" id="top"><div class="wrap row"><a href="https://www.instagram.com/eunsung.emb/" target="_blank" rel="noopener noreferrer" id="notice"></a><span class="since">SEOUL &nbsp; 1974</span><div><button id="ko" onclick="setLang(0)">한국어</button>　<button id="ja" onclick="setLang(1)">日本語</button></div></div></div>
 <nav class="wrap row"><a class="brand" href="#top"><img class="es-logo" src="img/eunsung-mark.jpg" alt=""><div><span id="brand"></span><small>EUNSUNG EMBROIDERY</small></div></a><div class="menu" id="menu"></div><a class="cta" href="#contact" id="quote"></a><button id="hamb" onclick="el('menu').classList.toggle('show')">☰</button></nav>
@@ -396,12 +408,13 @@ html:lang(ja) .headline:after{content:'制作事例を見る　↗'}
 <div class="cats wrap" id="cats"></div>
 <section class="wrap" id="threads">
 <button id="tcOpen" aria-expanded="false" aria-controls="tcPane"><span id="tcStrip" aria-hidden="true"></span><span><small>COLOR BOOK</small><strong id="tcLabel"></strong></span><span id="tcAction"></span></button>
-<div id="tcPane" hidden>
+<div id="tcPane" hidden><button id="feltJump" type="button"></button>
 
 <h2><small>MARATHON</small><span id="mtitle"></span></h2>
 <p id="tcHint"></p><div id="tcSheets"></div>
 
 <p id="tcNote"></p>
+<section id="feltBook" aria-labelledby="feltTitle"><h2><small>SOLITONE · 1.2 mm</small><span id="feltTitle"></span></h2><p id="feltHint"></p><div id="feltGrid"></div><p id="feltNote"></p></section>
 </div><dialog id="tcPhoto" aria-labelledby="tcOrig"><div class="row"><b id="tcOrig"></b><button id="tcZoom"></button><button aria-label="닫기 / 閉じる" onclick="this.closest('dialog').close()">×</button></div><div id="tcView"></div></dialog></section><section id="works" class="wrap"><div class="row"><h2 id="worksTitle"></h2><div class="search"><input id="query" type="search" oninput="resetList()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></div></div><div id="filters" class="filters"></div><article id="bullion" hidden>
 <div><small>HANDMADE IN PAKISTAN</small>
 <h3>한 땀 한 땀, 손으로 수놓은 불리온 와펜</h3>
@@ -610,7 +623,12 @@ threadPics.forEach((src,i)=>el('threads').style.setProperty('--mar'+i,'url("'+sr
 
 const dialogTC=el('tcPhoto'),viewTC=el('tcView')
 function threadLabels(){
- el('tcLabel').textContent=t('자수실 색상표','刺繍糸の色見本')
+ el('tcLabel').textContent=t('자수실 · 펠트지 색상표','刺繍糸・フェルト色見本')
+ el('feltTitle').textContent=t('솔리톤 펠트지 색상표','ソリトーン フェルト色見本')
+ el('feltJump').textContent=t('펠트지 색상표 바로가기 ↓','フェルト色見本へ ↓')
+ el('feltHint').textContent=t('801–944번 · 144색','801–944番 · 全144色')+'　'+t('색상을 누르면 크게 볼 수 있어요.','色を押すと拡大できます。')
+ el('feltNote').textContent=t('화면과 실제 펠트지의 색상은 다를 수 있어요. 문의하실 때 원하시는 색상 번호를 알려주세요.','画面と実物の色は異なる場合があります。ご希望の色番号をお知らせください。')
+ dialogTC.querySelector('.row button:last-child').setAttribute('aria-label',t('닫기','閉じる'))
  el('tcAction').textContent=el('tcPane').hidden?t('색상 보기','色を見る'):t('접기','閉じる')
  el('mtitle').textContent=t('자수실 색상표','刺繍糸の色見本')
 
@@ -629,7 +647,21 @@ threadPics.forEach((url,k)=>{
  btn.append(img);el('tcSheets').append(btn)
  btn.onclick=()=>{const pic=img.cloneNode();pic.onclick=el('tcZoom').onclick;openTC(pic,img.alt)}
 })
-el('tcOpen').onclick=()=>{const pane=el('tcPane');pane.hidden=!pane.hidden;el('tcOpen').setAttribute('aria-expanded',!pane.hidden);threadLabels();if(!pane.hidden)el('threads').scrollIntoView({behavior:'instant'})}
+function initFelt(){
+ const grid=el('feltGrid')
+ if(grid.childElementCount)return
+ for(let i=0;i<144;i++){
+  const button=document.createElement('button'), sw=document.createElement('span')
+  sw.className='feltSw'
+  sw.style.setProperty('--x',((i%12)*100/11)+'%')
+  sw.style.setProperty('--y',(Math.floor(i/12)*100/11)+'%')
+  button.type='button';button.append(sw,String(i+801))
+  button.onclick=()=>{const preview=sw.cloneNode();preview.onclick=el('tcZoom').onclick;openTC(preview,'Solitone · '+(i+801))}
+  grid.append(button)
+ }
+}
+el('feltJump').onclick=()=>{el('feltBook').scrollIntoView();el('feltGrid').firstChild.focus({preventScroll:true})}
+el('tcOpen').onclick=()=>{const pane=el('tcPane');pane.hidden=!pane.hidden;if(!pane.hidden)initFelt();el('tcOpen').setAttribute('aria-expanded',!pane.hidden);threadLabels();if(!pane.hidden)el('threads').scrollIntoView({behavior:'instant'})}
 
 
 const reel=el('reel'),scenes=[...reel.querySelectorAll('.scene')],dotsR=[...reel.querySelectorAll('.dotR')]
