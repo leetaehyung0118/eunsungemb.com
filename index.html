@@ -257,7 +257,25 @@ html:lang(ja) :is(#faq summary,#faq details p,#steps p,#journey small){word-brea
  #faq details p{font-size:14px;margin-right:12px}
 }
 </style>
-</head><body>
+<style>
+#factory{width:min(1410px,95%);border-top:1px solid var(--line);margin:auto;padding:52px 0 72px}
+#factory .introF{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:26px}
+#factory h2{margin-top:7px;line-height:1.3;font-size:clamp(24px,2.5vw,36px)}
+#factory .introF p{color:#455466;line-height:1.65;font-size:15px;text-align:right;word-break:keep-all}
+html:lang(ja) #factory .introF p{word-break:normal;overflow-wrap:anywhere}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(9px,1.25vw,20px)}
+.fgrid button{display:block;position:relative;width:100%;overflow:hidden;aspect-ratio:1.68;border-radius:5px}
+.fgrid button:first-child{grid-column:1/-1;aspect-ratio:3.2}
+.fgrid img{width:100%;height:100%;object-fit:cover;object-position:50% var(--pos);transition:transform .4s}
+.fgrid button:after{content:'＋';display:grid;place-items:center;position:absolute;bottom:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#0e2138ad;color:white;font:18px Arial}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.fgrid button:hover img{transform:scale(1.035)}}
+#floorView{width:min(94%,1040px);padding:12px;border-radius:9px;background:var(--paper)}
+#floorView img{margin:0;width:100%;height:70vh;object-fit:contain;background:#101f31}
+#floorView .row{gap:4px;margin-top:10px}
+#floorView button{min-width:42px;line-height:42px;font-size:22px}
+#floorView p{font-size:14px;margin-right:auto;padding-left:6px}
+@media(max-width:900px){#factory .introF{display:block}#factory .introF p{margin-top:12px;text-align:left;font-size:14px}#factory{padding:32px 0 42px;width:92%}.fgrid button:first-child{aspect-ratio:1.5}.fgrid button:not(:first-child){aspect-ratio:.76}.fgrid button:after{width:23px;height:23px;font-size:15px;right:6px;bottom:6px}#floorView p{font-size:12px}#floorView button{min-width:36px;padding:0}}
+</style></head><body>
 <div class="top" id="top"><div class="wrap row"><a href="https://www.instagram.com/eunsung.emb/" target="_blank" rel="noopener noreferrer" id="notice"></a><span class="since">SEOUL &nbsp; 1974</span><div><button id="ko" onclick="setLang(0)">한국어</button>　<button id="ja" onclick="setLang(1)">日本語</button></div></div></div>
 <nav class="wrap row"><a class="brand" href="#top"><img class="es-logo" src="img/eunsung-mark.jpg" alt=""><div><span id="brand"></span><small>EUNSUNG EMBROIDERY</small></div></a><div class="menu" id="menu"></div><a class="cta" href="#contact" id="quote"></a><button id="hamb" onclick="el('menu').classList.toggle('show')">☰</button></nav>
 <div id="boardPage" class="wrap" hidden><ol id="journey"></ol><p id="stepNote"></p><iframe id="qaFrame" title="제작 문의 / 製作相談"></iframe><div id="qaExtra"></div></div><div id="catalog"><section class="feature wrap" aria-label="Portfolio">
@@ -279,7 +297,10 @@ html:lang(ja) :is(#faq summary,#faq details p,#steps p,#journey small){word-brea
 <h3>一針ずつ手で仕立てるブリオンワッペン</h3>
 <p>ウンソン刺繍はパキスタンの工房と直接取引しています。お預かりした図案を現地の職人に送り、模様の曲線から文字の細部まで、一針ずつ手で刺し上げます。ふっくらとした立体感と繊細な仕上がりが特長で、多くの学校に制服用の校章として納めてきました。</p></div>
 <aside lang="ja"><b>ご注文前にご確認ください</b><p>現地での製作から韓国への到着まで<strong>約1〜2か月</strong>かかります。</p><p>手刺しのため、<strong>図案とまったく同じ仕上がりにはできません。</strong>同じ図案でも、線の太さや形に一つずつ違いが生まれます。</p><p>製作に時間と手間がかかるため、通常の機械刺繍より価格が高くなります。</p></aside></article><div class="grid" id="gallery"></div><p id="empty"></p><button id="more" class="more" onclick="appendCards()"></button></section>
-<section id="process" class="grey"><div class="wrap"><h2 id="how"></h2><div class="steps" id="steps"></div></div></section>
+<section id="factory" aria-labelledby="factoryTitle">
+<div class="introF"><div><span class="eyebrow" lang="en">IN THE WORKSHOP</span><h2 id="factoryTitle"></h2></div><p id="factoryText"></p></div>
+<div class="fgrid"><button type="button" onclick="floorPhoto(0)" aria-haspopup="dialog"><img loading="lazy" src="img/main/workshop-1.webp" style="--pos:46%" alt=""></button><button type="button" onclick="floorPhoto(1)" aria-haspopup="dialog"><img loading="lazy" src="img/main/workshop-2.webp" style="--pos:77%" alt=""></button><button type="button" onclick="floorPhoto(2)" aria-haspopup="dialog"><img loading="lazy" src="img/main/workshop-3.webp" style="--pos:80%" alt=""></button><button type="button" onclick="floorPhoto(3)" aria-haspopup="dialog"><img loading="lazy" src="img/main/workshop-4.webp" style="--pos:64%" alt=""></button></div>
+<dialog id="floorView" aria-labelledby="floorCaption"><img alt=""><div class="row"><p id="floorCaption"></p><button onclick="floorPhoto(floorIndex-1)">←</button><button onclick="floorPhoto(floorIndex+1)">→</button><button onclick="this.closest('dialog').close()">×</button></div></dialog></section><section id="process" class="grey"><div class="wrap"><h2 id="how"></h2><div class="steps" id="steps"></div></div></section>
 <section id="faq" class="wrap" aria-labelledby="faqTitle">
  <div><span class="eyebrow">FAQ</span><h2 id="faqTitle"></h2></div>
  <div id="faqList"></div>
@@ -446,6 +467,22 @@ function renderFAQ(){
   s.textContent=q;p.textContent=a;d.open=!!opened[i];d.append(s,p);return d
  }))
 }
+let floorIndex=0
+function factoryLang(){
+ el('factoryTitle').textContent=t('은성자수 생산 현장','ウンソン刺繍の製作現場')
+ el('factoryText').textContent=t('다두 자수기로 여러 벌의 단체복에 같은 문양을 한 번에 수놓습니다.','多頭刺繍機で複数のユニフォームに同じ柄を一度に刺繍します。')
+ const alts=t(['다두 자수기로 단체복을 제작하는 모습','남색 원단에 흰색 로고를 놓는 자수기','흰 원단에 수놓은 호랑이 문양','같은 간격으로 반복해 수놓은 호랑이 문양'],['多頭刺繍機によるユニフォームの製作','紺色の生地に白いロゴを縫う刺繍機','白い生地に刺繍した虎の柄','等間隔に刺繍した虎の柄'])
+ document.querySelectorAll('.fgrid img').forEach((img,i)=>{img.alt=alts[i];img.parentElement.setAttribute('aria-label',alts[i]+t(' 확대','を拡大'))})
+ el('floorView').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',t(['이전 사진','다음 사진','닫기'],['前の写真','次の写真','閉じる'])[i]))
+}
+function floorPhoto(n){
+ floorIndex=(n+4)%4
+ const d=el('floorView'),img=document.querySelectorAll('.fgrid img')[floorIndex]
+ d.querySelector('img').src=img.src
+ el('floorCaption').textContent=(floorIndex+1)+' / 4　'+img.alt
+ if(!d.open)d.showModal()
+}
+el('floorView').onkeydown=e=>{if(e.key==='ArrowLeft')floorPhoto(floorIndex-1);if(e.key==='ArrowRight')floorPhoto(floorIndex+1)}
 function setLang(l){
  lang=l;document.documentElement.lang=t('ko','ja');document.title=t('은성자수 | 와펜 · 네임택 · 맞춤 자수','ウンソン刺繍｜韓国の刺繍ワッペン・ネームタグ製作')
  try{history.replaceState(null,'',location.pathname+'?lang='+t('ko','ja')+location.hash)}catch{}
@@ -476,7 +513,7 @@ function setLang(l){
  }
  for(let key of keys){makeButton('filters',category(key),()=>choose(key,false));if(key==='all')continue
  let b=makeButton('cats',category(key),()=>choose(key,true)),im=new Image();im.src='img/main/cat_'+key+'.png';im.alt='';b.prepend(im)}
- let steps=orderGuide();renderFAQ()
+ factoryLang();let steps=orderGuide();renderFAQ()
  steps.forEach(([name,desc],i)=>{let div=document.createElement('div');div.innerHTML='<span class="eyebrow">0'+(i+1)+'</span><h3>'+name+'</h3><p>'+desc+'</p>';el('steps').append(div)})
  el('filaText').textContent=t('Dynamite 스트랩 키링 · Now ON 자수 와펜','Dynamite 刺繍キーホルダー・Now ON ワッペン')
  el('petText').textContent=t('강아지 자수 키링','愛犬の刺繍タグ')
