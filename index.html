@@ -239,7 +239,7 @@ footer a:hover { color: var(--ink) }
 #faq summary:after{content:"";flex:0 0 16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
 #faq details[open] summary:after{background-size:100% 1.5px,0 0}
 #faq summary:hover,#faq details[open] summary{color:var(--red)}
-#faq details p{font-size:15px;line-height:1.7;color:#47566a;margin:-4px 26px 22px 0}
+#faq details p{white-space:pre-line;font-size:15px;line-height:1.7;color:#47566a;margin:-4px 26px 22px 0}
 #faq summary,#faq details p{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
 html:lang(ja) :is(#faq summary,#faq details p,#steps p,#journey small){word-break:normal}
 @media(max-width:960px){
@@ -568,7 +568,7 @@ function renderFAQ(){
  ['가져온 옷이나 모자에도 자수를 놓을 수 있나요?','완제품은 모양과 봉제선에 따라 자수를 놓을 수 있는 위치와 크기가 달라집니다. 제품 사진에 원하는 위치를 표시해 보내주시면 작업 가능 여부를 확인해 드립니다.'],
  ['와펜 뒷면은 어떻게 가공할 수 있나요?','열을 가해 붙이는 열접착 방식과 핀을 달아 탈부착하는 방식이 있습니다.'],
  ['국내 택배와 해외 배송이 가능한가요?','국내는 택배로 발송합니다. 해외 배송은 받으실 국가와 지역을 알려주시면 별도로 상담해 드립니다.'],
- ['방문 상담이 가능한가요?','네. 동화상가 2층 1동 29호 매장 또는 서울 광진구 중곡동에 있는 공장에서 상담하실 수 있습니다. 영업시간은 평일 오전 9시부터 오후 7시까지입니다.'],
+ ['방문 상담이 가능한가요?','네. 동화상가 2층 1동 29호 매장 또는 서울 광진구 중곡동에 있는 공장에서 상담하실 수 있습니다.\n영업시간은 평일 오전 9시부터 오후 7시까지입니다.'],
  ['부가세 처리와 세금계산서 발행이 가능한가요?','네. 부가세 처리와 세금계산서 발행 모두 가능합니다.']
  ],[
  ['何個から注文できますか？','10個からご注文いただけます。'],
@@ -581,7 +581,7 @@ function renderFAQ(){
  ['持ち込みの衣類や帽子にも刺繍できますか？','製品の形や縫い目によって、刺繍できる位置や大きさが異なります。写真にご希望の位置を記してお送りいただければ、加工の可否を確認いたします。'],
  ['ワッペンの裏面加工は何を選べますか？','熱で貼り付けるアイロン接着加工と、取り外しができるピン付け加工に対応しています。'],
  ['韓国内・海外への配送はできますか？','韓国内は宅配便で発送します。日本を含む海外への配送は個別にご相談ください。お届け先の国と地域をお知らせください。'],
- ['店舗や工場で直接相談できますか？','はい。東和商街2階1棟29号の店舗、またはソウル市広津区中谷洞（チュンゴクトン）の工場でご相談いただけます。営業時間は平日9時から19時までです。'],
+ ['店舗や工場で直接相談できますか？','はい。東和商街2階1棟29号の店舗、またはソウル市広津区中谷洞（チュンゴクトン）の工場でご相談いただけます。\n営業時間は平日9時から19時までです。'],
  ['韓国の付加価値税の処理や税金計算書の発行はできますか？','はい。どちらも対応しています。']
  ])
  el('faqTitle').textContent=t('자주 묻는 질문','よくあるご質問')
