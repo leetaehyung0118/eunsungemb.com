@@ -281,6 +281,47 @@ html:lang(ja) #factory .introF p{word-break:normal;overflow-wrap:anywhere}
 #works .card b{margin-top:12px;font-weight:500;line-height:1.55;letter-spacing:-.02em;text-wrap:balance}
 @media(max-width:960px){#works .grid{gap:28px 18px}}
 @media(max-width:780px){#works .grid{gap:25px 15px}#works .card b{margin-top:9px;font-size:14px}}
+</style><style>#threads{border-bottom:1px solid var(--line);color:var(--ink)}
+#tcOpen,#tcPick,.tcTop,.tcInfo,#tcTabs,#tcChosen{display:flex;align-items:center;gap:12px}
+#tcOpen{width:100%;padding:23px 0;text-align:left;gap:22px}
+#tcOpen small{display:block;color:#8e4436;font-size:10px;letter-spacing:.18em;font-weight:700}
+#tcOpen strong{font-size:21px;font-weight:700}
+#tcAction{margin-left:auto;display:flex;align-items:center;gap:18px;font-weight:600;font-size:15px}
+#tcAction:after{content:'+';font:24px Arial}
+#tcOpen[aria-expanded=true] #tcAction:after{content:'−'}
+#tcStrip{display:flex;gap:3px;height:46px;transform:skewX(-9deg);margin:0 5px}
+#tcStrip i{width:14px;border-radius:2px}
+@media(max-width:780px){
+ #tcStrip{height:34px;gap:2px}#tcStrip i{width:8px}
+ #tcOpen{gap:10px;padding:17px 0}#tcOpen strong{font-size:16px}#tcOpen small{font-size:9px}
+ #tcAction{gap:6px;font-size:12px}#tcAction:after{font-size:18px}
+ #tcNav button{padding:10px 9px;font-size:13px}
+ #tcView{max-height:none}#tcView.zoom{max-height:65vh}
+}
+@media(max-width:360px){#tcStrip i{width:6px}#tcOpen strong{font-size:14px}#tcNav button{padding:10px 5px;font-size:12px}}
+
+#tcPane{max-width:1200px;margin:auto;padding-bottom:40px}
+#tcPane h2{text-align:center;font-size:clamp(23px,2.3vw,32px);letter-spacing:-.03em;line-height:1.45;margin:0 0 22px}
+#tcPane h2 small{display:block;font-size:11px;letter-spacing:.17em;color:#8e4436;margin:40px 0 7px}
+#tcPane p{text-align:center;color:#53606e;font-size:13px;line-height:1.6;margin:16px auto}
+#tcSheets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#tcSheets img{width:100%;height:auto;display:block}
+#tcSheets button{cursor:zoom-in}
+
+
+
+#tcPhoto{width:min(97%,1100px);max-height:96dvh;background:var(--paper);padding:12px}
+#tcPhoto .row{display:flex;justify-content:space-between;align-items:center;padding:0 5px 8px}
+#tcPhoto .row button{font-size:16px;min-height:40px}
+#tcPhoto .row button:last-child{font-size:26px}
+#tcView{max-height:79dvh;overflow:auto}
+#tcView img{width:100%;display:block;margin:0;height:auto;cursor:zoom-in}
+#tcView.zoom img{width:1400px;max-width:none;cursor:zoom-out}
+
+
+
+
+@media(max-width:800px){#tcSheets{grid-template-columns:1fr}#tcPane h2 small{margin-top:26px}#tcPane p{font-size:12px}}
 </style></head><body>
 <div class="top" id="top"><div class="wrap row"><a href="https://www.instagram.com/eunsung.emb/" target="_blank" rel="noopener noreferrer" id="notice"></a><span class="since">SEOUL &nbsp; 1974</span><div><button id="ko" onclick="setLang(0)">한국어</button>　<button id="ja" onclick="setLang(1)">日本語</button></div></div></div>
 <nav class="wrap row"><a class="brand" href="#top"><img class="es-logo" src="img/eunsung-mark.jpg" alt=""><div><span id="brand"></span><small>EUNSUNG EMBROIDERY</small></div></a><div class="menu" id="menu"></div><a class="cta" href="#contact" id="quote"></a><button id="hamb" onclick="el('menu').classList.toggle('show')">☰</button></nav>
@@ -294,7 +335,15 @@ html:lang(ja) #factory .introF p{word-break:normal;overflow-wrap:anywhere}
 <span class="projectText"><span class="kicker"><span class="stack"></span> 2</span><span class="bigName" id="petText"></span></span>
 <span class="go" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></button></section>
 <div class="cats wrap" id="cats"></div>
-<section id="works" class="wrap"><div class="row"><h2 id="worksTitle"></h2><div class="search"><input id="query" type="search" oninput="resetList()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></div></div><div id="filters" class="filters"></div><article id="bullion" hidden>
+<section class="wrap" id="threads">
+<button id="tcOpen" aria-expanded="false" aria-controls="tcPane"><span id="tcStrip" aria-hidden="true"></span><span><small>COLOR BOOK</small><strong id="tcLabel"></strong></span><span id="tcAction"></span></button>
+<div id="tcPane" hidden>
+
+<h2><small>MARATHON</small><span id="mtitle"></span></h2>
+<p id="tcHint"></p><div id="tcSheets"></div>
+
+<p id="tcNote"></p>
+</div><dialog id="tcPhoto" aria-labelledby="tcOrig"><div class="row"><b id="tcOrig"></b><button id="tcZoom"></button><button aria-label="닫기 / 閉じる" onclick="this.closest('dialog').close()">×</button></div><div id="tcView"></div></dialog></section><section id="works" class="wrap"><div class="row"><h2 id="worksTitle"></h2><div class="search"><input id="query" type="search" oninput="resetList()"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></div></div><div id="filters" class="filters"></div><article id="bullion" hidden>
 <div><small>HANDMADE IN PAKISTAN</small>
 <h3>한 땀 한 땀, 손으로 수놓은 불리온 와펜</h3>
 <p>은성자수는 파키스탄 현지 공방과 직접 협업합니다. 저희가 도안을 보내면 현지 장인이 문양의 곡선과 글자 하나하나를 손으로 수놓습니다. 도톰한 입체감과 섬세한 마감이 돋보이는 불리온 와펜은 여러 학교의 교복에 교표로 납품해 왔습니다.</p></div>
@@ -489,6 +538,40 @@ function floorPhoto(n){
  if(!d.open)d.showModal()
 }
 el('floorView').onkeydown=e=>{if(e.key==='ArrowLeft')floorPhoto(floorIndex-1);if(e.key==='ArrowRight')floorPhoto(floorIndex+1)}
+const threadPics=["img/marathon/5-8.webp", "img/marathon/9-12.webp", "img/marathon/13-16.webp", "img/marathon/17-20.webp"];
+for(const [page,x,y] of [[0,376,619],[0,140,424],[0,140,269],[3,646,342],[1,649,420],[1,649,735],[1,156,188],[1,156,421],[1,156,850]]){
+ const bar=document.createElement('i')
+ bar.style.background='center / cover'
+ bar.style.backgroundImage='var(--mar'+page+')'
+ bar.style.backgroundSize=([982,1002,1003,987][page]*5)+'% '+([1111,1117,1117,1112][page]*5)+'%'
+ bar.style.backgroundPosition=((x-10)/([982,1002,1003,987][page]-20)*100)+'% '+((y-10)/([1111,1117,1117,1112][page]-20)*100)+'%'
+ el('tcStrip').append(bar)
+}
+threadPics.forEach((src,i)=>el('threads').style.setProperty('--mar'+i,'url("'+src+'")'))
+
+const dialogTC=el('tcPhoto'),viewTC=el('tcView')
+function threadLabels(){
+ el('tcLabel').textContent=t('자수실 색상표','刺繍糸の色見本')
+ el('tcAction').textContent=el('tcPane').hidden?t('색상 보기','色を見る'):t('접기','閉じる')
+ el('mtitle').textContent=t('자수실 색상표','刺繍糸の色見本')
+
+
+ el('tcHint').textContent=t('사진을 누르면 실 번호를 크게 볼 수 있어요.','写真を押すと糸番号を拡大できます。')
+ el('tcNote').textContent=t('화면과 실제 실의 색상은 다를 수 있어요.','画面と実際の糸の色は異なる場合があります。')
+ el('tcZoom').textContent=viewTC.classList.contains('zoom')?t('축소 −','縮小 −'):t('확대 ＋','拡大 ＋')
+}
+function openTC(node,title){
+ el('tcOrig').textContent=title
+ viewTC.classList.remove('zoom');viewTC.replaceChildren(node);threadLabels();dialogTC.showModal();viewTC.scrollTo(0,0)
+}
+el('tcZoom').onclick=()=>{viewTC.classList.toggle('zoom');threadLabels()}
+threadPics.forEach((url,k)=>{
+ const img=new Image(),btn=document.createElement('button');img.src=url;img.alt='Marathon '+(5+4*k)+'–'+(8+4*k)
+ btn.append(img);el('tcSheets').append(btn)
+ btn.onclick=()=>{const pic=img.cloneNode();pic.onclick=el('tcZoom').onclick;openTC(pic,img.alt)}
+})
+el('tcOpen').onclick=()=>{const pane=el('tcPane');pane.hidden=!pane.hidden;el('tcOpen').setAttribute('aria-expanded',!pane.hidden);threadLabels();if(!pane.hidden)el('threads').scrollIntoView({behavior:'instant'})}
+
 function setLang(l){
  lang=l;document.documentElement.lang=t('ko','ja');document.title=t('은성자수 | 와펜 · 네임택 · 맞춤 자수','ウンソン刺繍｜韓国の刺繍ワッペン・ネームタグ製作')
  try{history.replaceState(null,'',location.pathname+'?lang='+t('ko','ja')+location.hash)}catch{}
@@ -519,7 +602,7 @@ function setLang(l){
  }
  for(let key of keys){makeButton('filters',category(key),()=>choose(key,false));if(key==='all')continue
  let b=makeButton('cats',category(key),()=>choose(key,true)),im=new Image();im.src='img/main/cat_'+key+'.png';im.alt='';b.prepend(im)}
- factoryLang();let steps=orderGuide();renderFAQ()
+ threadLabels();factoryLang();let steps=orderGuide();renderFAQ()
  steps.forEach(([name,desc],i)=>{let div=document.createElement('div');div.innerHTML='<span class="eyebrow">0'+(i+1)+'</span><h3>'+name+'</h3><p>'+desc+'</p>';el('steps').append(div)})
 
  el('petText').textContent=t('강아지 자수 키링','愛犬の刺繍タグ')
