@@ -322,18 +322,61 @@ html:lang(ja) #factory .introF p{word-break:normal;overflow-wrap:anywhere}
 
 
 @media(max-width:800px){#tcSheets{grid-template-columns:1fr}#tcPane h2 small{margin-top:26px}#tcPane p{font-size:12px}}
+</style><style>
+#reel{position:relative;isolation:isolate;overflow:hidden;background:#182637;height:min(34vw,calc(100svh - 290px));border-radius:4px;touch-action:pan-y pinch-zoom;color:white}
+#reel button{color:#fff}
+#reel button:focus-visible{outline:3px solid #ffd969;outline-offset:-4px}
+.scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .85s ease;text-align:left;pointer-events:none}
+.scene.on{opacity:1;pointer-events:auto;z-index:1}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.scene.pup .puppy{left:auto;width:34%;object-position:center 14%}
+.scene .tagbg{width:66%;object-position:50% 61%}
+.scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#071a32d9,#071a3299 25%,transparent 62%),linear-gradient(0deg,#101b302f,transparent 25%)}
+.headline{position:absolute;z-index:1;left:9%;top:50%;transform:translateY(-50%);font-size:clamp(36px,5.3vw,108px);letter-spacing:-.05em;font-weight:750;line-height:1.15;text-shadow:0 1px 10px #0002}
+.pup .headline{font-size:clamp(32px,3.9vw,82px)}
+.headline:after{content:'제작 사례 보기　↗';display:block;font-size:clamp(14px,1.1vw,20px);letter-spacing:-.02em;margin-top:1.3em;font-weight:550}
+html:lang(ja) .headline:after{content:'制作事例を見る　↗'}
+.prevR,.nextR{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:48px;height:60px;display:grid;place-items:center}
+.prevR{left:1%}.nextR{right:1%}
+.prevR:before,.nextR:before{content:'';width:16px;height:16px;border:solid white;border-width:2px 2px 0 0;transform:rotate(45deg);filter:drop-shadow(0 1px 3px #0008)}
+.prevR:before{transform:rotate(-135deg)}
+.playbar{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:5%;background:#0c1d32aa;border-radius:30px;display:flex;padding:0 8px}
+.playbar button{display:grid;place-items:center;width:32px;height:36px}
+.dotR:before{content:'';background:#ffffff80;width:8px;height:8px;border-radius:8px}
+.dotR[aria-current=true]:before{background:white;width:23px}
+#playR:before{content:'';border-inline:3px solid white;width:10px;box-sizing:border-box;height:12px}
+#playR[data-stop=true]:before{border:6px solid transparent;border-left:10px solid white;width:0;margin-left:7px}
+#cats{padding-block:clamp(12px,2.2vh,24px)}
+@media(max-width:780px){
+ #reel{height:90vw}.scene.pup .puppy{width:100%;object-position:50% 26%}.tagbg{display:none}
+ .scene:after{background:linear-gradient(0deg,#071a32d9,transparent 55%)}
+ .headline,.pup .headline{left:6%;top:auto;bottom:7%;transform:none;font-size:clamp(23px,7.5vw,40px)}
+ .pup .headline{font-size:min(6vw,32px)} .headline:after{font-size:13px;margin-top:10px}
+ .playbar{left:auto;right:4%;transform:none;padding:0 4px;bottom:6%}.playbar button{width:28px;height:34px}
+ .prevR,.nextR{width:36px}.prevR:before,.nextR:before{width:12px;height:12px}
+ #cats{row-gap:12px}#cats img{height:clamp(36px,6vh,52px)}
+}
+#detail:has(#photo[src$="fila-chilsung.webp"]) button:is(#prev,#next){display:none}
+.scene.soda{background:#073b32}
+.scene.soda img{left:auto;right:-4%;width:65%;height:122%;object-position:50% 52%}
+.scene.soda:after{background:linear-gradient(90deg,#073b32 39%,transparent 65%)}
+.soda .headline{font-size:4.45vw}
+@media(max-width:780px){
+.scene.soda img{right:-7%;width:107%}
+.scene.soda:after{background:linear-gradient(0deg,#041e1bf5,transparent 62%)}
+.soda .headline{font-size:min(7vw,38px)}
+}
+@media(prefers-reduced-motion:reduce){.scene{transition:none}}
 </style></head><body>
 <div class="top" id="top"><div class="wrap row"><a href="https://www.instagram.com/eunsung.emb/" target="_blank" rel="noopener noreferrer" id="notice"></a><span class="since">SEOUL &nbsp; 1974</span><div><button id="ko" onclick="setLang(0)">한국어</button>　<button id="ja" onclick="setLang(1)">日本語</button></div></div></div>
 <nav class="wrap row"><a class="brand" href="#top"><img class="es-logo" src="img/eunsung-mark.jpg" alt=""><div><span id="brand"></span><small>EUNSUNG EMBROIDERY</small></div></a><div class="menu" id="menu"></div><a class="cta" href="#contact" id="quote"></a><button id="hamb" onclick="el('menu').classList.toggle('show')">☰</button></nav>
-<div id="boardPage" class="wrap" hidden><ol id="journey"></ol><p id="stepNote"></p><iframe id="qaFrame" title="제작 문의 / 製作相談"></iframe><div id="qaExtra"></div></div><div id="catalog"><section class="feature wrap" aria-label="Portfolio">
-<button class="project fila" onclick="project('fila')">
-<span class="shot"><img src="img/products/fila-dynamite.webp" fetchpriority="high" alt="FILA × BTS Dynamite"></span>
-<span class="projectText"><span class="kicker"><span class="stack"></span> 5</span><span class="bigName" role="heading" aria-level="1">FILA × BTS</span></span>
-<span class="go" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></button>
-<button class="project beru" onclick="project('beru')">
-<span class="shot"><img src="img/products/beru.webp" fetchpriority="high" alt=""><img class="detailShot" src="img/products/beru-tag.webp" alt=""></span>
-<span class="projectText"><span class="kicker"><span class="stack"></span> 2</span><span class="bigName" id="petText"></span></span>
-<span class="go" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></button></section>
+<div id="boardPage" class="wrap" hidden><ol id="journey"></ol><p id="stepNote"></p><iframe id="qaFrame" title="제작 문의 / 製作相談"></iframe><div id="qaExtra"></div></div><div id="catalog"><section class="wrap" id="reel" aria-label="Portfolio">
+<button class="scene on" onclick="project('fila')"><img draggable="false" src="img/products/fila-dynamite.webp" alt="" fetchpriority="high"><span class="headline">FILA × BTS</span></button>
+<button class="scene soda" inert onclick="project('fila-chilsung')"><img draggable="false" src="img/products/fila-chilsung.webp" alt=""><span class="headline" id="sodaTitle">칠성사이다 × FILA</span></button>
+<button class="scene pup" inert onclick="project('beru')"><img draggable="false" class="tagbg" src="img/products/beru-tag.webp" alt=""><img draggable="false" class="puppy" src="img/products/beru.webp" alt=""><span class="headline" id="petText"></span></button>
+<button class="prevR" id="prevR"></button><button class="nextR" id="nextR"></button>
+<div class="playbar"><button class="dotR"></button><button class="dotR"></button><button class="dotR"></button><button id="playR"></button></div>
+</section>
 <div class="cats wrap" id="cats"></div>
 <section class="wrap" id="threads">
 <button id="tcOpen" aria-expanded="false" aria-controls="tcPane"><span id="tcStrip" aria-hidden="true"></span><span><small>COLOR BOOK</small><strong id="tcLabel"></strong></span><span id="tcAction"></span></button>
@@ -425,7 +468,7 @@ const special=[
 ['fila-dynamite','nametag','FILA × BTS','Dynamite 자수 스트랩 키링','Dynamite 刺繍ストラップ'],
 ['beru','nametag','강아지 자수 키링','반려견 맞춤 이름 키링','愛犬のネームキーホルダー'],
 ['fila-now','mark','FILA × BTS','Now ON 자수 와펜 5종','Now ON 刺繍ワッペン 5種'],
-['fila-chilsung','mark','FILA × 칠성사이다','콜라보 자수 와펜','コラボ刺繍ワッペン'],
+['fila-chilsung','mark','칠성사이다 × FILA','콜라보 자수 와펜','コラボ刺繍ワッペン'],
 ['beru-tag','nametag','강아지 자수 키링','하트 레터링과 물결 테두리','ハートの文字飾りと波形の縁取り'],
 ['fila-pair','nametag','FILA × BTS','Dynamite 키링 디테일','Dynamite キーホルダーの細部'],
 ['fila-colors','nametag','FILA × BTS','Dynamite 스트랩 배색','Dynamite ストラップの配色']
@@ -436,7 +479,7 @@ const rank=o=>highlights.includes(o.f)?highlights.indexOf(o.f):highlights.length
 list.sort((a,b)=>rank(a)-rank(b))
 let projectItems=null
 function project(prefix){
- projectItems=special.filter(o=>o.f.startsWith(prefix));selected=0;item(0);el('detail').showModal()
+ projectItems=special.filter(o=>o.f.startsWith(prefix)&&!(prefix==='fila'&&o.f==='fila-chilsung.webp'));selected=0;item(0);el('detail').showModal()
 }
 el('detail').onclose=()=>{projectItems=null}
 function makeButton(id,title,fn){let b=document.createElement('button');b.textContent=title;b.onclick=fn;el(id).append(b);return b}
@@ -463,7 +506,7 @@ function appendCards(){
  el('more').hidden=shown===matches.length;el('more').textContent=t('더 보기','もっと見る')+'　'+shown+' / '+matches.length
 }
 function item(d){
- let group=projectItems||matches;selected=(selected+d+group.length)%group.length;let o=group[selected]
+ let group=projectItems||matches;selected=(selected+d+group.length)%group.length;let o=group[selected];el('left').style.visibility=el('right').style.visibility=group.length===1?'hidden':''
  el('name').textContent=(o.title?o.title[lang]:category(o.c));el('caption').textContent=caption(o)+'　'+(selected+1)+' / '+group.length;el('photo').src='img/products/'+o.f;el('photo').alt=el('name').textContent
  el('request').textContent=t('제작 문의','見積り相談');el('request').href=el('quote').href
 }
@@ -572,6 +615,49 @@ threadPics.forEach((url,k)=>{
 })
 el('tcOpen').onclick=()=>{const pane=el('tcPane');pane.hidden=!pane.hidden;el('tcOpen').setAttribute('aria-expanded',!pane.hidden);threadLabels();if(!pane.hidden)el('threads').scrollIntoView({behavior:'instant'})}
 
+
+const reel=el('reel'),scenes=[...reel.querySelectorAll('.scene')],dotsR=[...reel.querySelectorAll('.dotR')]
+let posR=0,stopR=matchMedia('(prefers-reduced-motion: reduce)').matches,clockR,startR=null,skipR=false
+function sizeR(){
+ if(!reel.offsetWidth)return
+ const room=window.innerHeight-reel.getBoundingClientRect().top-scrollY-el('cats').offsetHeight-12
+ const ideal=reel.offsetWidth*(innerWidth<=780?1.13:.35)
+ reel.style.height=Math.round(Math.min(ideal,Math.max(innerWidth<=780?180:195,room)))+'px'
+}
+new ResizeObserver(sizeR).observe(el('cats'));window.addEventListener('resize',sizeR)
+document.fonts.ready.then(sizeR)
+function namesR(){
+ el('sodaTitle').textContent=t('칠성사이다 × FILA','七星サイダー × FILA')
+ el('prevR').ariaLabel=t('이전 작품','前へ');el('nextR').ariaLabel=t('다음 작품','次へ')
+ el('playR').ariaLabel=stopR?t('자동 재생','再生'):t('일시 정지','一時停止')
+ el('playR').dataset.stop=stopR
+ dotsR.forEach((d,i)=>{d.ariaLabel=scenes[i].innerText;d.setAttribute('aria-current',i===posR)})
+}
+function stepR(n){
+ posR=(n+scenes.length)%scenes.length
+ scenes.forEach((b,i)=>{b.inert=i!==posR;b.classList.toggle('on',i===posR)})
+ namesR();scheduleR()
+}
+function scheduleR(){
+ clearTimeout(clockR)
+ if(!stopR)clockR=setTimeout(()=>{
+ if(document.hidden||!reel.offsetWidth||reel.getBoundingClientRect().bottom<0||document.querySelector('dialog[open]')||startR||document.activeElement.matches('.scene:focus-visible'))scheduleR()
+ else stepR(posR+1)
+ },5000)
+}
+el('playR').onclick=()=>{stopR=!stopR;namesR();scheduleR()}
+el('prevR').onclick=()=>stepR(posR-1);el('nextR').onclick=()=>stepR(posR+1)
+dotsR.forEach((d,i)=>d.onclick=()=>stepR(i))
+reel.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const focus=e.target.matches('.scene');stepR(posR+(e.key==='ArrowLeft'?-1:1));if(focus)scenes[posR].focus()}}
+reel.addEventListener('touchstart',e=>{startR=e.touches.length===1?e.touches[0]:null;skipR=false},{passive:true})
+reel.addEventListener('touchend',e=>{if(!startR)return
+ const dx=e.changedTouches[0].clientX-startR.clientX,dy=e.changedTouches[0].clientY-startR.clientY;startR=null
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){skipR=true;stepR(posR+(dx<0?1:-1));setTimeout(()=>skipR=false,450)}},{passive:true})
+reel.ontouchcancel=()=>startR=null
+reel.addEventListener('click',e=>{if(skipR){e.preventDefault();e.stopPropagation()}},true)
+document.addEventListener('visibilitychange',scheduleR)
+scheduleR()
+
 function setLang(l){
  lang=l;document.documentElement.lang=t('ko','ja');document.title=t('은성자수 | 와펜 · 네임택 · 맞춤 자수','ウンソン刺繍｜韓国の刺繍ワッペン・ネームタグ製作')
  try{history.replaceState(null,'',location.pathname+'?lang='+t('ko','ja')+location.hash)}catch{}
@@ -608,7 +694,7 @@ function setLang(l){
  el('petText').textContent=t('강아지 자수 키링','愛犬の刺繍タグ')
 
  resetList()
- routeBoard()
+ routeBoard();namesR();sizeR()
 }
 el('detail').onkeydown=e=>{if(e.key==='ArrowLeft')item(-1);if(e.key==='ArrowRight')item(1)}
 
