@@ -472,14 +472,14 @@ html:lang(ja) .headline:after{content:'制作事例を見る　↗'}
         <dt id="addressLabel"></dt>
         <dd>
           <span id="address"></span>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=서울+중구+장충단로13길+34" id="map"></a>
+          <a data-location="서울 중구 장충단로13길 34" id="map"></a>
         </dd>
       </div>
       <div>
         <dt id="factoryLabel"></dt>
         <dd>
           <span id="factoryAddress"></span>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=서울시+광진구+동일로68길+52" id="factoryMap"></a>
+          <a data-location="서울시 광진구 동일로68길 52" id="factoryMap"></a>
         </dd>
       </div>
     </dl>
@@ -732,7 +732,11 @@ function setLang(l){
  el('factoryLabel').textContent=t('공장','工場')
  el('factoryAddress').textContent=t('서울시 광진구 동일로68길 52 1층','ソウル特別市 広津区 東一路68ギル52 1階')
  el('factoryMap').textContent=copy.map[lang]
- for(const [link,label] of [['map','addressLabel'],['factoryMap','factoryLabel']])el(link).setAttribute('aria-labelledby',label+' '+link)
+ for(const [link,label] of [['map','addressLabel'],['factoryMap','factoryLabel']]){
+  const a=el(link), query=encodeURIComponent(a.dataset.location)
+  a.href=t('https://map.naver.com/p/search/','https://www.google.com/maps/search/?api=1&query=')+query
+  a.setAttribute('aria-labelledby',label+' '+link)
+ }
  el('biz').replaceChildren(...copy.biz[lang].split('　').map(x=>{const part=document.createElement('span');part.textContent=x;return part}))
  for(const [url,label,cls] of [[kakao,t('카카오톡 문의','カカオトーク'),'kakao'],[mail(),t('이메일','メール'),'email'],[ig,t('인스타그램','Instagram'),'instagram']]){
    const a=document.createElement('a'),arrow=document.createElement('span')
