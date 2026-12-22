@@ -333,12 +333,11 @@ nav.row .cta,#request,#boardLink{font-size:15px;background:var(--ink);padding:11
 nav .cta:after,#boardLink svg,#quickContact a:last-child svg,#links a span{display:none}
 nav.row .cta:hover,#request:hover{background:var(--red)}
 #intro{display:grid;grid-template-columns:40% 60%;margin:clamp(30px,3vw,48px) auto 0;align-items:stretch}
-.welcome{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 0 13% 5%}
-#origin{font-size:clamp(16px,1.34vw,21px);letter-spacing:-.045em;color:#313b43}
-#title{font-size:clamp(64px,6.4vw,100px);line-height:1.32;letter-spacing:-.035em;margin:5px 0 18px -.045em}
-#craft{font-size:clamp(17px,1.36vw,21px);line-height:1.8;color:#343c43;white-space:pre-line}
-#browse{font-size:16px;display:inline-block;border-bottom:1px solid;margin-top:clamp(22px,2.3vw,36px);padding:1px 0 4px;font-weight:600}
-.stitch{width:108%;position:absolute;bottom:1%;right:8%;pointer-events:none;overflow:visible}
+.welcome{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 0 5% 5%}
+#origin{font-size:clamp(17px,1.46vw,23px);letter-spacing:-.045em;color:#313b43}
+#title{font-size:clamp(68px,7vw,110px);line-height:1.32;letter-spacing:-.035em;margin:5px 0 18px -.045em}
+#craft{font-size:clamp(18px,1.5vw,23px);line-height:1.8;color:#343c43;white-space:pre-line}
+#browse{font-size:18px;display:inline-block;border-bottom:1px solid;margin-top:clamp(22px,2.3vw,36px);padding:1px 0 4px;font-weight:600}
 #reel{margin:0;min-width:0;touch-action:pan-y pinch-zoom}
 .frames{position:relative;aspect-ratio:1.73;overflow:hidden;background:#eee9df}
 .scene{position:absolute;inset:0;display:flex;width:100%;height:100%;opacity:0;transition:opacity .45s;pointer-events:none;cursor:zoom-in}
@@ -358,8 +357,8 @@ figcaption{justify-content:space-between;color:#525956;font-size:14px;gap:8px;mi
 #marks button{width:22px}
 #marks button:before{width:100%;height:2px;background:#d7d6cd;transform:none;border:0}
 #marks button[aria-current=true]:before{background:var(--red)}
-html:lang(ja) #title{font-size:clamp(35px,4.5vw,72px)}
-html:lang(ja) #craft{font-size:clamp(15px,1.18vw,19px)}
+html:lang(ja) #title{font-size:clamp(36px,4.9vw,78px)}
+html:lang(ja) #craft{font-size:clamp(16px,1.28vw,20px)}
 #cats{margin-top:clamp(12px,1.6vw,29px);padding:35px 0 30px;gap:0;border-block:1px dashed #b3ada0}
 #cats button{font-weight:500;font-size:16px;letter-spacing:-.035em;line-height:1.5;position:relative}
 #cats button+button:before{content:'';height:60%;width:1px;background:var(--line);position:absolute;top:20%;left:0}
@@ -431,8 +430,7 @@ footer.wrap{font-size:14px}
  nav.row{gap:14px}
  nav.row .cta{padding:11px 17px}
  #cats button{font-size:15px}
- .welcome{padding-left:2%;padding-bottom:9%}
- .stitch{bottom:-3%}
+ .welcome{padding-left:2%;padding-bottom:4%}
  #steps div{padding-inline:7%}
 }
 @media(max-width:960px){
@@ -443,9 +441,9 @@ footer.wrap{font-size:14px}
  .menu.show{position:absolute;top:100%;left:0;right:0;z-index:9;background:var(--paper);display:grid;gap:0;padding:12px 5% 20px;border-block:1px solid var(--line);box-shadow:0 10px 15px #142b4410}
  .menu.show a{padding:10px 0;font-size:16px}
  .frames{aspect-ratio:1.52}
- #title{font-size:56px;margin:4px 0 10px}
- #browse{margin-top:15px;font-size:15px}
- #origin,#craft{font-size:16px}
+ #title{font-size:60px;margin:4px 0 10px}
+ #browse{margin-top:15px;font-size:16px}
+ #origin,#craft{font-size:17px}
  #steps div,#steps div+div{border:0;border-top:1px dashed #b3ada0;padding:18px 0;grid-template-columns:26% 1fr}
  #steps h3{margin:0;font-size:16px}
  #steps p{grid-column:2}
@@ -466,11 +464,10 @@ footer.wrap{font-size:14px}
  #hamb i{width:21px}
  #intro{display:block;margin-top:0}
  .welcome{padding:38px 0 31px;isolation:isolate}
- #origin{font-size:15px}
- #title{font-size:clamp(50px,13.8vw,69px);margin:1px 0 10px}
+ #origin{font-size:16px}
+ #title{font-size:clamp(53px,15vw,75px);margin:1px 0 10px}
  #craft{line-height:1.65}
  #browse{display:none}
- .stitch{width:62%;bottom:24%;right:-14%;transform:scaleX(-1) rotate(3deg);overflow:hidden;z-index:-1}
  .frames{aspect-ratio:1.46}
  figcaption{min-height:45px;font-size:13px}
  #marks button{width:11px}
@@ -502,9 +499,7 @@ footer.wrap{font-size:14px}
  #contact .contact-details{font-size:15px}
  #quickContact a{font-size:15px}
 }
-@media(min-width:531px) and (max-width:780px){.stitch{width:60%;bottom:12%;right:-6%}}
 @media(max-width:430px){
- .stitch{bottom:34%;right:-16%;width:54%}
  #marks{display:none}
  #tcAction{font-size:0;gap:0}
  #tcStrip i{width:7px}
@@ -517,8 +512,7 @@ footer.wrap{font-size:14px}
  nav.row .cta{padding:8px 11px}
  .machine{display:none}
  #cats button{font-size:13px}
- #origin{font-size:14px}
- .stitch{width:50%;bottom:36%}
+ #origin{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;transition:none!important}}
 
@@ -528,7 +522,7 @@ footer.wrap{font-size:14px}
 #works .card img[src*="beru.webp"]{object-position:50% 28%}
 #catalog #steps p{font-weight:400}
 @media(max-width:780px){
- html:lang(ja) #title{font-size:clamp(32px,9vw,54px)}
+ html:lang(ja) #title{font-size:clamp(34px,9.6vw,58px)}
  #catalog #steps p{font-size:15px}
  #intro .welcome{padding-bottom:28px}
 }
@@ -540,24 +534,17 @@ footer.wrap{font-size:14px}
  html:lang(ja) .brand{font-size:19px}
 }
 @media(max-width:530px){
- html:lang(ja) .stitch{bottom:41%;right:-17%;width:48%}
  .welcome{padding-top:31px}
 }
-@media(max-width:370px){
- html:lang(ja) .stitch{display:none}
-}
+
 @media(min-width:1121px) and (max-width:1260px){
  nav.row{gap:16px}
  .menu{font-size:15px;gap:18px}
  .brand{font-size:23px}
  nav.row .cta{padding:11px 19px}
 }
-@media(min-width:781px) and (max-width:900px){
- .stitch{bottom:0}
-}
-@media(min-width:431px) and (max-width:530px){
- .stitch{right:-18%;width:54%;bottom:32%}
-}
+
+
 </style><!-- Noto Serif CJK KR subset
 Copyright: 2010-2012, Google Corporation
 License: SIL-1.1
@@ -676,14 +663,6 @@ License: SIL-1.1
     <h1 id="title"></h1>
     <p id="craft"></p>
     <a id="browse" href="#works"></a>
-    <svg class="stitch" viewBox="0 0 580 110" fill="none" aria-hidden="true">
-      <path d="M-100 80 C33 13 112 110 213 69 C297 35 233 5 230 50 C227 103 319 80 377 55 Q392 48 408 52" stroke="#b7432c" stroke-width="2.1"/>
-      <g transform="translate(403 49) rotate(-17)" stroke="#46463f" stroke-width="1.5">
-        <path d="M-6 0 Q-6 -4 2 -4 Q79 -3 142 0 Q75 3 2 4 Q-6 4 -6 0Z" fill="#aaa99f"/>
-        <path d="M-2 0 Q-2 -2 3 -2 L23 0 L3 2 Q-2 2 -2 0Z" fill="#fffdf7" stroke="none"/>
-      </g>
-      <path d="M412 46 C390 61 373 34 345 43" stroke="#b7432c" stroke-width="2.1" stroke-linecap="round"/>
-    </svg>
   </div>
   <figure id="reel" aria-label="은성자수">
     <div class="frames">
